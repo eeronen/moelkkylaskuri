@@ -44,7 +44,7 @@ const MissesIndicator: React.FC<{playerName: string}> = ({playerName}) => {
     );
 
     let MissIcons = [];
-    for (let index = 0; index < (misses || 0); index++) {
+    for (let index = 0; index < Math.min(3, misses || 0); index++) {
         MissIcons.push(<DeleteIcon key={index} color={colors.red} />);
     }
 

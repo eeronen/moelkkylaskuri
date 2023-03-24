@@ -1,4 +1,4 @@
-import {NativeModules} from "react-native";
+import {findBestAvailableLanguage} from "react-native-localize";
 
 const defaultTexts = {
     playingPlayersTitle: "Pelaavat pelaajat",
@@ -26,20 +26,44 @@ const defaultTexts = {
     redo: "Palauta",
 };
 
-const TEXTS: {[localeName: string]: {[stringName: string]: string}} = {
+const TEXTS: {[localeName: string]: typeof defaultTexts} = {
     default: defaultTexts,
-    fi_FI: {
-        playingPlayersTitle: "Pelaavat pelaajat",
-        nonPlayingPlayersTitle: "Muut pelaajat",
-        noPlayersSelected: "Ei pelaajia",
+    fi: defaultTexts,
+    en: {
+        playingPlayersTitle: "Playing players",
+        nonPlayingPlayersTitle: "Other players",
+        noPlayersSelected: "No players selected",
+        newPlayerPlaceholder: "New player",
+        playerSelectionTitle: "Select players",
+        startGame: "Start game",
+        miss: "Miss",
+        gameHeader: "Game ongoing",
+        endGameButton: "End game",
+        playAgain: "Play again",
+        returnToStart: "Return to start",
+        resultsHeader: "Results",
+        openSettings: "Settings",
+        dropFromThreeMisses: "Drop from three misses",
+        dropTo25: "Drop to 25 points when over",
+        settings: "Settings",
+        back: "Go back",
+        useDarkTheme: "Use dark color theme",
+        useLargeFont: "Use large font size",
+        average: "Average",
+        misses: "Misses",
+        undo: "Undo",
+        redo: "Redo",
     },
 };
 
 class Localization {
     private currentStrings: {[key: string]: string};
     constructor() {
-        const locale: string = NativeModules.I18nManager.localeIdentifier;
-        this.currentStrings = TEXTS[locale] || TEXTS["default"];
+        const bestLocalization = findBestAvailableLanguage(
+            Object.keys(TEXTS),
+        ) || {languageTag: "default", isRTL: false};
+        this.currentStrings =
+            TEXTS[bestLocalization.languageTag] || TEXTS["default"];
     }
 
     getString(key: keyof typeof defaultTexts) {

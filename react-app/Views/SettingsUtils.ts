@@ -8,7 +8,7 @@ class Settings {
     private settings = {
         dropFromThreeMisses: true,
         dropTo25: true,
-        colorTheme: Appearance.getColorScheme() || "dark",
+        colorTheme: undefined as "light" | "dark" | undefined,
         useLargerFontSize: false,
     };
     private changeListeners = new Set<() => void>();
@@ -49,14 +49,18 @@ class Settings {
     }
 
     public getSettings() {
-        return {...this.settings};
+        const {colorTheme, ...settings} = this.settings;
+        return {
+            colorTheme: colorTheme || Appearance.getColorScheme(),
+            ...settings,
+        };
     }
 
     private async initializeSettings() {
         const settings = JSON.parse(
             (await AsyncStorage.getItem(SETTINGS_KEY)) || "{}",
         );
-        this.settings = settings;
+        Object.assign(this.settings, settings);
         this.onSettingsChanged();
     }
 

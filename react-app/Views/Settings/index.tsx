@@ -9,17 +9,12 @@ import {useColors, useFontSizes} from "../Styles";
 
 export const SettingsView: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
-    const {dropFromThreeMisses, dropTo25, colorTheme, useLargerFontSize} =
-        useSettings();
+    const {dropFromThreeMisses, colorTheme, useLargerFontSize} = useSettings();
     const styles = useStyles();
 
     const toggleDropFromThreeMisses = React.useCallback(() => {
         settingsUtils.dropFromThreeMisses = !dropFromThreeMisses;
     }, [dropFromThreeMisses]);
-
-    const toggleDropTo25 = React.useCallback(() => {
-        settingsUtils.dropTo25 = !dropTo25;
-    }, [dropTo25]);
 
     const toggleColorTheme = React.useCallback(() => {
         settingsUtils.colorTheme = colorTheme === "light" ? "dark" : "light";
@@ -44,11 +39,6 @@ export const SettingsView: React.FC<{}> = () => {
                     name={i18n.getString("dropFromThreeMisses")}
                     onToggle={toggleDropFromThreeMisses}
                     value={dropFromThreeMisses}
-                />
-                <SettingToggle
-                    name={i18n.getString("dropTo25")}
-                    onToggle={toggleDropTo25}
-                    value={dropTo25}
                 />
                 <SettingToggle
                     name={i18n.getString("useDarkTheme")}

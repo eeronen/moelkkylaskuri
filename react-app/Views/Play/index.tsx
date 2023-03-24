@@ -31,7 +31,7 @@ export const PlayView: React.FC<{}> = () => {
     return (
         <View style={styles.container}>
             <Header
-                title={i18n.getString("endGameButton")}
+                title={i18n.getString("gameHeader")}
                 buttons={[
                     {text: i18n.getString("endGameButton"), onPress: endGame},
                 ]}
