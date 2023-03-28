@@ -71,7 +71,12 @@ const scoresSlice = createSlice({
             state.present.playingPlayers.splice(removeIndex, 1);
         },
         addThrow: (state, action: PayloadAction<number>) => {
-            state.past.unshift({...state.present});
+            state.past.unshift(JSON.parse(JSON.stringify(state.present)));
+            state.future = [];
+            if (state.past.length > 10) {
+                state.past.pop();
+            }
+
             const currentThrowingPlayer =
                 state.present.playingPlayers[state.present.currentThrower];
             if (!currentThrowingPlayer) {
@@ -82,7 +87,6 @@ const scoresSlice = createSlice({
             if (action.payload === 0) {
                 currentThrowingPlayer.misses++;
             } else {
-                // FIXME: se yks settings
                 currentThrowingPlayer.score =
                     currentThrowingPlayer.score + action.payload;
                 currentThrowingPlayer.misses = 0;
@@ -122,14 +126,14 @@ const scoresSlice = createSlice({
         },
         undo: state => {
             if (state.past.length !== 0) {
-                state.future.unshift({...state.present});
+                state.future.unshift(state.present);
                 state.present = state.past.shift()!;
             }
         },
 
         redo: state => {
             if (state.future.length !== 0) {
-                state.past.unshift({...state.present});
+                state.past.unshift(state.present);
                 state.present = state.future.shift()!;
             }
         },

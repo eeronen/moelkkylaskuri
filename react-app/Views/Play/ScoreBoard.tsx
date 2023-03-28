@@ -1,3 +1,4 @@
+import React from "react";
 import {ScrollView, StyleSheet, Text, View} from "react-native";
 import {useSelector} from "react-redux";
 import {StoreState} from "../../store";
@@ -9,20 +10,38 @@ export const ScoreBoard: React.FC<{}> = () => {
     const playingPlayers = useSelector(
         (state: StoreState) => state.scores.present.playingPlayers,
     );
-    const currentThrower = useSelector(
+    const currentThrowerNumber = useSelector(
         (state: StoreState) => state.scores.present.currentThrower,
     );
 
+    const scrollRef = React.useRef<ScrollView>(null);
+
+    React.useEffect(() => {
+        if (scrollRef.current !== null) {
+            scrollRef.current.scrollTo({
+                y: Math.max(0, currentThrowerNumber - 2) * 50,
+            });
+        }
+    }, [currentThrowerNumber]);
+
     return (
-        <ScrollView contentContainerStyle={styles.container}>
+        <ScrollView ref={scrollRef} contentContainerStyle={styles.container}>
             {playingPlayers.map((player, index) => (
                 <View
                     key={player.playerName}
                     style={StyleSheet.compose(
                         styles.scoreContainer,
-                        currentThrower === index && styles.throwingPlayer,
+                        currentThrowerNumber === index && styles.throwingPlayer,
                     )}>
-                    <Text style={styles.playerName}>{player.playerName}</Text>
+                    <Text
+                        numberOfLines={1}
+                        style={StyleSheet.compose(
+                            styles.playerName,
+                            playingPlayers[index].finishedOn !== undefined &&
+                                styles.finishedPlayerText,
+                        )}>
+                        {player.playerName}
+                    </Text>
                     <View style={styles.indicators}>
                         <MissesIndicator playerName={player.playerName} />
                         <ScoreIndicator playerName={player.playerName} />
@@ -36,6 +55,13 @@ export const ScoreBoard: React.FC<{}> = () => {
 const MissesIndicator: React.FC<{playerName: string}> = ({playerName}) => {
     const styles = useStyles();
     const colors = useColors();
+    const hasFinished = useSelector(
+        (state: StoreState) =>
+            state.scores.present.playingPlayers.find(
+                player => player.playerName === playerName,
+            )?.finishedOn !== undefined,
+    );
+
     const misses = useSelector(
         (state: StoreState) =>
             state.scores.present.playingPlayers.find(
@@ -45,7 +71,12 @@ const MissesIndicator: React.FC<{playerName: string}> = ({playerName}) => {
 
     let MissIcons = [];
     for (let index = 0; index < Math.min(3, misses || 0); index++) {
-        MissIcons.push(<DeleteIcon key={index} color={colors.red} />);
+        MissIcons.push(
+            <DeleteIcon
+                key={index}
+                color={hasFinished ? colors.gray : colors.red}
+            />,
+        );
     }
 
     return <View style={styles.missesContainer}>{MissIcons}</View>;
@@ -59,21 +90,37 @@ const ScoreIndicator: React.FC<{playerName: string}> = ({playerName}) => {
                 score => score.playerName === playerName,
             )?.score,
     );
+    const hasFinished = useSelector(
+        (state: StoreState) =>
+            state.scores.present.playingPlayers.find(
+                player => player.playerName === playerName,
+            )?.finishedOn !== undefined,
+    );
 
-    return <Text style={styles.score}>{score}</Text>;
+    return (
+        <Text
+            style={StyleSheet.compose(
+                styles.score,
+                hasFinished && styles.finishedPlayerText,
+            )}>
+            {score}
+        </Text>
+    );
 };
 
 const useStyles = () => {
     const colors = useColors();
     const fontSize = useFontSizes();
     return StyleSheet.create({
-        container: {flex: 1},
+        container: {flexGrow: 1},
         scoreContainer: {
             justifyContent: "space-between",
             alignItems: "center",
             flexDirection: "row",
-            padding: 10,
             position: "relative",
+            height: 50,
+            paddingRight: 15,
+            paddingLeft: 15,
         },
         indicators: {
             flexDirection: "row",
@@ -82,16 +129,21 @@ const useStyles = () => {
         playerName: {
             fontSize: fontSize.default,
             color: colors.black,
+            flexShrink: 1,
         },
         missesContainer: {
             flexDirection: "row",
             gap: 5,
             alignItems: "center",
+            flexShrink: 0,
         },
         score: {
             alignItems: "center",
+            textAlign: "right",
             fontSize: fontSize.extraLarge,
             color: colors.black,
+            width: 30,
+            flexShrink: 0,
         },
         throwingPlayer: {
             backgroundColor: colors.lightGreen,
@@ -99,9 +151,8 @@ const useStyles = () => {
             borderColor: colors.green,
         },
         finishedPlayerText: {
-            backgroundColor: colors.lighterGreen,
             fontSize: fontSize.default,
-            color: colors.black,
+            color: colors.gray,
         },
     });
 };

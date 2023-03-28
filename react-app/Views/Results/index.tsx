@@ -21,21 +21,27 @@ export const ResultsView: React.FC<{}> = () => {
             <ScrollView contentContainerStyle={styles.scoreBoardContainer}>
                 {players.map(player => (
                     <View style={styles.scoreContainer} key={player.playerName}>
-                        <Text style={styles.place}>{player.place}</Text>
-                        <View style={styles.nameContainer}>
-                            <Text style={styles.playerName}>
-                                {player.playerName}
-                            </Text>
-                            <View style={styles.KPIContainer}>
-                                <Text style={styles.KPIText}>
-                                    {i18n.getString("average")}:{" "}
-                                    {player.average}
+                        <View style={styles.placeAndNameContainer}>
+                            <Text style={styles.place}>{player.place}</Text>
+                            <View>
+                                <Text
+                                    numberOfLines={1}
+                                    style={styles.playerName}>
+                                    {player.playerName}
                                 </Text>
-                                <Text style={styles.KPIText}>
-                                    {i18n.getString("misses")}: {player.misses}
-                                </Text>
+                                <View style={styles.KPIContainer}>
+                                    <Text style={styles.KPIText}>
+                                        {i18n.getString("average")}:{" "}
+                                        {player.average}
+                                    </Text>
+                                    <Text style={styles.KPIText}>
+                                        {i18n.getString("misses")}:{" "}
+                                        {player.misses}
+                                    </Text>
+                                </View>
                             </View>
                         </View>
+                        <Text style={styles.scoreNumber}>{player.score}</Text>
                     </View>
                 ))}
             </ScrollView>
@@ -74,15 +80,28 @@ const useStyles = () => {
             height: "100%",
         },
         scoreBoardContainer: {
+            marginLeft: 10,
+            marginRight: 10,
             flexGrow: 1,
+        },
+        placeAndNameContainer: {
+            flexShrink: 1,
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 8,
         },
         scoreContainer: {
             flexDirection: "row",
             padding: 10,
             alignItems: "center",
-            gap: 10,
+            gap: 20,
+            justifyContent: "space-between",
         },
-        nameContainer: {},
+        scoreNumber: {
+            fontSize: fontSize.extraLarge,
+            color: colors.black,
+            flexShrink: 0,
+        },
         KPIContainer: {
             flexDirection: "row",
             gap: 20,
@@ -98,6 +117,7 @@ const useStyles = () => {
         playerName: {
             fontSize: fontSize.large,
             color: colors.black,
+            flexShrink: 1,
         },
         footer: {
             padding: 5,

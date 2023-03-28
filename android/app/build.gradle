@@ -98,8 +98,8 @@ android {
         applicationId "eeronen.molkkylaskuri"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 11
-        versionName "2.1"
+        versionCode 14
+        versionName "2.4"
     }
 
     splits {

@@ -27,6 +27,7 @@ const playersSlice = createSlice({
             }
         },
         removePlayer: (state, action: PayloadAction<string>) => {
+            console.log();
             state.splice(
                 state.findIndex(player => player.name === action.payload),
                 1,

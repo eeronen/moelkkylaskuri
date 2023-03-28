@@ -106,6 +106,8 @@ const useStyles = () => {
     return StyleSheet.create({
         container: {
             flexDirection: "column",
+            flexGrow: 0,
+            flexShrink: 0,
         },
         rowContainer: {
             flexDirection: "row",

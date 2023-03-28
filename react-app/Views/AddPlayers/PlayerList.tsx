@@ -1,13 +1,14 @@
 import React from "react";
-import {StyleSheet, Text, View} from "react-native";
+import {ScrollView, StyleSheet, Text, View} from "react-native";
 import {i18n} from "../../Localization";
 import {useColors, useFontSizes} from "../Styles";
-import {NonPlayingPlayerList, PlayingPlayerList} from "./Player";
+import {NonPlayingPlayerList} from "./OtherPlayersList";
+import {PlayingPlayerList} from "./PlayingPlayersList";
 
 export const PlayerList: React.FC<{}> = () => {
     const styles = useStyles();
     return (
-        <View style={styles.container}>
+        <ScrollView style={styles.container}>
             <Text style={styles.header}>
                 {i18n.getString("playingPlayersTitle")}
             </Text>
@@ -16,7 +17,7 @@ export const PlayerList: React.FC<{}> = () => {
                 {i18n.getString("nonPlayingPlayersTitle")}
             </Text>
             <NonPlayingPlayerList />
-        </View>
+        </ScrollView>
     );
 };
 
@@ -31,6 +32,8 @@ const useStyles = () => {
         },
         container: {
             flex: 1,
+            marginLeft: 10,
+            marginRight: 10,
         },
     });
 };

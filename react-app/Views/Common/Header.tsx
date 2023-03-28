@@ -33,7 +33,7 @@ const useStyles = () => {
     const fontSize = useFontSizes();
     return StyleSheet.create({
         container: {
-            padding: 8,
+            padding: 12,
             flexDirection: "row",
             backgroundColor: colors.green,
             justifyContent: "space-between",

@@ -24,6 +24,7 @@ const defaultTexts = {
     misses: "Hudit",
     undo: "Peruuta",
     redo: "Palauta",
+    playerAlreadyExists: "Saman niminen pelaaja on jo lisätty",
 };
 
 const TEXTS: {[localeName: string]: typeof defaultTexts} = {
@@ -53,6 +54,7 @@ const TEXTS: {[localeName: string]: typeof defaultTexts} = {
         misses: "Misses",
         undo: "Undo",
         redo: "Redo",
+        playerAlreadyExists: "Player with the same name already exists",
     },
 };
 

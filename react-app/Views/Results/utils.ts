@@ -3,13 +3,16 @@ import {ScoreItem} from "../../store/Scores";
 export const getRankedPlayers = (players: ScoreItem[]) => {
     const sortedPlayers = sortPlayers(players);
 
-    const rankedPlayers: ({playerName: string; place: number} & ReturnType<
-        typeof getPlayerKPIs
-    >)[] = [];
+    const rankedPlayers: ({
+        playerName: string;
+        place: number;
+        score: number;
+    } & ReturnType<typeof getPlayerKPIs>)[] = [];
     let place = 1;
     rankedPlayers.push({
         playerName: sortedPlayers[0].playerName,
         place: 1,
+        score: sortedPlayers[0].score,
         ...getPlayerKPIs(sortedPlayers[0]),
     });
 
@@ -33,6 +36,7 @@ export const getRankedPlayers = (players: ScoreItem[]) => {
         rankedPlayers.push({
             playerName: player.playerName,
             place: place,
+            score: player.score,
             ...getPlayerKPIs(player),
         });
     }
@@ -40,10 +44,13 @@ export const getRankedPlayers = (players: ScoreItem[]) => {
     return rankedPlayers;
 };
 
-const getPlayerKPIs = (player: ScoreItem) => ({
-    average: average(player.throws.filter(throwScore => throwScore !== 0)),
-    misses: player.throws.filter(throwScore => throwScore === 0).length,
-});
+const getPlayerKPIs = (player: ScoreItem) => {
+    const scoredThrows = player.throws.filter(throwScore => throwScore !== 0);
+    return {
+        average: scoredThrows.length !== 0 ? average(scoredThrows) : 0,
+        misses: player.throws.filter(throwScore => throwScore === 0).length,
+    };
+};
 
 const average = (numbers: number[]) =>
     Math.round((numbers.reduce((sum, n) => sum + n, 0) / numbers.length) * 10) /
@@ -65,7 +72,7 @@ const sortPlayers = (players: ScoreItem[]) =>
             } else if (player1.finishedOn! < player2.finishedOn!) {
                 return Sort.SecondBeforeFirst;
             } else {
-                Sort.FirstBeforeSecond;
+                return Sort.FirstBeforeSecond;
             }
         } else {
             if (player2.misses === 3) {
@@ -80,5 +87,4 @@ const sortPlayers = (players: ScoreItem[]) =>
                 return Sort.SecondBeforeFirst;
             }
         }
-        throw new Error("Unknown error in result sorting");
     });
