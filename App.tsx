@@ -8,7 +8,7 @@ import {AddPlayersView} from "./react-app/Views/AddPlayers";
 import {useColors} from "./react-app/Views/Styles";
 import {PlayView} from "./react-app/Views/Play";
 import {ResultsView} from "./react-app/Views/Results";
-import LinearGradient from "react-native-linear-gradient";
+import {LinearGradient} from "react-native-linear-gradient";
 import {StorageConnector} from "./react-app/Views/StorageConnector";
 import {SettingsView} from "./react-app/Views/Settings";
 import {useSettings} from "./react-app/Views/SettingsUtils";
@@ -41,7 +41,7 @@ function App(): JSX.Element {
     );
 }
 
-const Application: React.FC<{}> = () => {
+export const Application: React.FC<{}> = () => {
     const currentView = useSelector(
         (state: StoreState) => state.application.currentView,
     );

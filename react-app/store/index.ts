@@ -4,13 +4,16 @@ import {applicationReducer} from "./Application";
 import {playersReducer} from "./Players";
 import {scoreReducer} from "./Scores";
 
-export const store = configureStore({
-    reducer: {
-        application: applicationReducer,
-        players: playersReducer,
-        scores: scoreReducer,
-    },
-});
+export const makeStore = () =>
+    configureStore({
+        reducer: {
+            application: applicationReducer,
+            players: playersReducer,
+            scores: scoreReducer,
+        },
+    });
+
+export const store = makeStore();
 
 export type StoreState = ReturnType<typeof store.getState>;
 export type AppDispatch = typeof store.dispatch;

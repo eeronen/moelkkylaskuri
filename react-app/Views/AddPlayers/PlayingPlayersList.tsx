@@ -6,6 +6,7 @@ import {StoreState, useAppDispatch} from "../../store";
 import {Direction, scoreActions} from "../../store/Scores";
 import {UpIcon, DownIcon, DeleteIcon} from "../Common/Icons";
 import {useColors, useFontSizes} from "../Styles";
+import {getTestId} from "../../../testUtils";
 
 export const PlayingPlayerList: React.FC<{}> = () => {
     const styles = useStyles();
@@ -71,13 +72,19 @@ const PlayingPlayerControls: React.FC<{playerName: string}> = ({
 
     return (
         <View style={styles.controls}>
-            <Pressable onPress={moveUp}>
+            <Pressable
+                onPress={moveUp}
+                testID={getTestId(playerName, "moveUp")}>
                 <UpIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={moveDown}>
+            <Pressable
+                onPress={moveDown}
+                testID={getTestId(playerName, "moveDown")}>
                 <DownIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={remove}>
+            <Pressable
+                onPress={remove}
+                testID={getTestId(playerName, "remove")}>
                 <DeleteIcon color={colors.darkGray} />
             </Pressable>
         </View>

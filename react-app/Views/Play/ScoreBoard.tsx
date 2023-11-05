@@ -4,6 +4,7 @@ import {useSelector} from "react-redux";
 import {StoreState} from "../../store";
 import {DeleteIcon} from "../Common/Icons";
 import {useColors, useFontSizes} from "../Styles";
+import {getTestId} from "../../../testUtils";
 
 export const ScoreBoard: React.FC<{}> = () => {
     const styles = useStyles();
@@ -102,7 +103,8 @@ const ScoreIndicator: React.FC<{playerName: string}> = ({playerName}) => {
             style={StyleSheet.compose(
                 styles.score,
                 hasFinished && styles.finishedPlayerText,
-            )}>
+            )}
+            testID={getTestId(playerName, "score")}>
             {score}
         </Text>
     );

@@ -9,6 +9,7 @@ import {scoreActions} from "../../store/Scores";
 import {AddIcon, DeleteIcon, EditIcon} from "../Common/Icons";
 import {useColors, useFontSizes} from "../Styles";
 import {NewPlayerInput} from "./NewPlayerInput";
+import {getTestId} from "../../../testUtils";
 
 export const NonPlayingPlayerList: React.FC<{}> = () => {
     const styles = useStyles();
@@ -90,6 +91,7 @@ const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
         <View style={styles.editPlayerContainer}>
             <Text style={styles.validationText}>{validation}</Text>
             <TextInput
+                testID={"playerNameEditInput"}
                 style={StyleSheet.compose(
                     styles.playerNameInput,
                     validation !== null ? styles.invalidPlayerNameInput : {},
@@ -126,13 +128,17 @@ const NonPlayingPlayerControls: React.FC<{playerName: string}> = ({
 
     return (
         <View style={styles.controls}>
-            <Pressable onPress={setAsPlaying}>
+            <Pressable
+                onPress={setAsPlaying}
+                testID={getTestId(playerName, "setPlaying")}>
                 <AddIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={edit}>
+            <Pressable onPress={edit} testID={getTestId(playerName, "edit")}>
                 <EditIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={remove}>
+            <Pressable
+                onPress={remove}
+                testID={getTestId(playerName, "delete")}>
                 <DeleteIcon color={colors.darkGray} />
             </Pressable>
         </View>

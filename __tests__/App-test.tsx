@@ -2,13 +2,18 @@
  * @format
  */
 
-import 'react-native';
-import React from 'react';
-import App from '../App';
+import {screen} from "@testing-library/react-native";
+import * as React from "react";
+import {Application} from "../App";
 
-// Note: test renderer must be required after react-native.
-import renderer from 'react-test-renderer';
+import {i18n} from "../react-app/Localization";
+import {render} from "../testUtils";
 
-it('renders correctly', () => {
-  renderer.create(<App />);
+describe("Application core", () => {
+    it("Should start from the add players view", () => {
+        render(<Application />);
+        expect(
+            screen.getByText(i18n.getString("playerSelectionTitle")),
+        ).toBeTruthy();
+    });
 });
