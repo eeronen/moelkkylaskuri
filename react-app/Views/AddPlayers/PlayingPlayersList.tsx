@@ -1,5 +1,13 @@
 import React from "react";
-import {View, Text, Pressable, StyleSheet} from "react-native";
+import {
+    View,
+    Text,
+    Pressable,
+    StyleSheet,
+    TouchableWithoutFeedback,
+    TouchableHighlight,
+    TouchableOpacity,
+} from "react-native";
 import {useSelector} from "react-redux";
 import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
@@ -37,12 +45,20 @@ export const PlayingPlayerList: React.FC<{}> = () => {
 };
 
 const PlayingPlayer: React.FC<{playerName: string}> = ({playerName}) => {
+    const dispatch = useAppDispatch();
     const styles = useStyles();
+
+    const remove = React.useCallback(() => {
+        dispatch(scoreActions.removePlayer(playerName));
+    }, [dispatch, playerName]);
+
     return (
         <View style={styles.container}>
-            <Text numberOfLines={1} style={styles.playerName}>
-                {playerName}
-            </Text>
+            <TouchableOpacity onPress={remove}>
+                <Text numberOfLines={1} style={styles.playerName}>
+                    {playerName}
+                </Text>
+            </TouchableOpacity>
             <PlayingPlayerControls playerName={playerName} />
         </View>
     );

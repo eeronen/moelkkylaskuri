@@ -1,15 +1,20 @@
 import React from "react";
-import {StyleSheet, Switch, Text, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {i18n} from "../../Localization";
 import {useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {Header} from "../Common/Header";
 import {settingsUtils, useSettings} from "../SettingsUtils";
-import {useColors, useFontSizes} from "../Styles";
+import {SettingToggle} from "../Common/SettingsToggle";
 
 export const SettingsView: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
-    const {dropFromThreeMisses, colorTheme, useLargerFontSize} = useSettings();
+    const {
+        dropFromThreeMisses,
+        colorTheme,
+        useLargerFontSize,
+        showStartGameMessage,
+    } = useSettings();
     const styles = useStyles();
 
     const toggleDropFromThreeMisses = React.useCallback(() => {
@@ -23,6 +28,10 @@ export const SettingsView: React.FC<{}> = () => {
     const toggleUseLargerFontSize = React.useCallback(() => {
         settingsUtils.useLargerFontSize = !useLargerFontSize;
     }, [useLargerFontSize]);
+
+    const toggleShowStartGameMessage = React.useCallback(() => {
+        settingsUtils.showStartGameMessage = !showStartGameMessage;
+    }, [showStartGameMessage]);
 
     const goBack = React.useCallback(() => {
         dispatch(applicationActions.goBack());
@@ -50,54 +59,22 @@ export const SettingsView: React.FC<{}> = () => {
                     onToggle={toggleUseLargerFontSize}
                     value={useLargerFontSize}
                 />
+                <SettingToggle
+                    name={i18n.getString("showStartGameMessage")}
+                    onToggle={toggleShowStartGameMessage}
+                    value={showStartGameMessage}
+                />
             </View>
-        </View>
-    );
-};
-
-const SettingToggle: React.FC<{
-    name: string;
-    explanation?: string;
-    onToggle: () => void;
-    value: boolean;
-}> = ({name, onToggle, value, explanation}) => {
-    const styles = useStyles();
-    return (
-        <View style={styles.settingContainer}>
-            <View style={styles.settingTextContainer}>
-                <Text style={styles.settingName}>{name}</Text>
-                {explanation && (
-                    <Text style={styles.settingExplanation}>{explanation}</Text>
-                )}
-            </View>
-            <Switch onValueChange={onToggle} value={value} />
         </View>
     );
 };
 
 const useStyles = () => {
-    const colors = useColors();
-    const fontSize = useFontSizes();
     return StyleSheet.create({
         body: {
             padding: 10,
             gap: 20,
             height: "100%",
-        },
-        settingContainer: {
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexDirection: "row",
-            gap: 20,
-        },
-        settingTextContainer: {},
-        settingName: {
-            fontSize: fontSize.default,
-            color: colors.black,
-        },
-        settingExplanation: {
-            fontSize: fontSize.small,
-            color: colors.darkGray,
         },
     });
 };

@@ -6,12 +6,14 @@ export const Button: React.FC<{
     children: string;
     onPress: () => void;
     disabled?: boolean;
-}> = ({children, onPress, disabled}) => {
+    isSecondary?: boolean;
+}> = ({children, onPress, disabled, isSecondary}) => {
     const styles = useStyles();
-    const containerStyle = StyleSheet.compose(
+    const containerStyle = StyleSheet.flatten([
         styles.container,
         disabled ? styles.disabledContainer : {},
-    );
+        isSecondary ? styles.secondary : {},
+    ]);
 
     const textStyle = StyleSheet.compose(
         styles.text,
@@ -45,6 +47,10 @@ const useStyles = () => {
         },
         disabledText: {
             color: colors.darkGray,
+        },
+        secondary: {
+            backgroundColor: colors.lighterGreen,
+            color: colors.black,
         },
     });
 };

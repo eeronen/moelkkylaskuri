@@ -1,5 +1,13 @@
 import React from "react";
-import {Pressable, StyleSheet, Text, TextInput, View} from "react-native";
+import {
+    Pressable,
+    StyleSheet,
+    Text,
+    TextInput,
+    TouchableOpacity,
+    TouchableWithoutFeedback,
+    View,
+} from "react-native";
 import {useSelector} from "react-redux";
 import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
@@ -40,19 +48,32 @@ export const NonPlayingPlayerList: React.FC<{}> = () => {
                     {editablePlayerName === player.name ? (
                         <EditPlayerInput playerName={player.name} />
                     ) : (
-                        <>
-                            <Text numberOfLines={1} style={styles.playerName}>
-                                {player.name}
-                            </Text>
-                            <NonPlayingPlayerControls
-                                playerName={player.name}
-                            />
-                        </>
+                        <PlayerRow playerName={player.name} />
                     )}
                 </View>
             ))}
             <NewPlayerInput />
         </View>
+    );
+};
+
+const PlayerRow: React.FC<{playerName: string}> = ({playerName}) => {
+    const dispatch = useAppDispatch();
+    const styles = useStyles();
+
+    const setAsPlaying = React.useCallback(() => {
+        dispatch(scoreActions.addPlayerToGame(playerName));
+    }, [dispatch, playerName]);
+
+    return (
+        <>
+            <TouchableOpacity onPress={setAsPlaying}>
+                <Text numberOfLines={1} style={styles.playerName}>
+                    {playerName}
+                </Text>
+            </TouchableOpacity>
+            <NonPlayingPlayerControls playerName={playerName} />
+        </>
     );
 };
 

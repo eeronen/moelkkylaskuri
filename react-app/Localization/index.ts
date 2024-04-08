@@ -25,6 +25,10 @@ const defaultTexts = {
     undo: "Peruuta",
     redo: "Palauta",
     playerAlreadyExists: "Saman niminen pelaaja on jo lisätty",
+    pinPositionHeader: "Järjestele mölkyt aloituskuvioon",
+    showStartGameMessage: "Näytä ohjeet ja pika-asetukset ennen peliä",
+    gameSettings: "Pelin asetukset",
+    startMessageHeader: "Pelin aloitus",
 };
 
 const TEXTS: {[localeName: string]: typeof defaultTexts} = {
@@ -55,6 +59,10 @@ const TEXTS: {[localeName: string]: typeof defaultTexts} = {
         undo: "Undo",
         redo: "Redo",
         playerAlreadyExists: "Player with the same name already exists",
+        pinPositionHeader: "Arrange the pins into starting position",
+        showStartGameMessage: "Show help and quick settings before game",
+        gameSettings: "Game settings",
+        startMessageHeader: "Starting game",
     },
 };
 

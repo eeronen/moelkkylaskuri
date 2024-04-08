@@ -8,16 +8,16 @@ import {AddPlayersView} from "./react-app/Views/AddPlayers";
 import {useColors} from "./react-app/Views/Styles";
 import {PlayView} from "./react-app/Views/Play";
 import {ResultsView} from "./react-app/Views/Results";
-import {LinearGradient} from "react-native-linear-gradient";
 import {StorageConnector} from "./react-app/Views/StorageConnector";
 import {SettingsView} from "./react-app/Views/Settings";
 import {useSettings} from "./react-app/Views/SettingsUtils";
+import {StartMessage} from "./react-app/Views/StartMessage";
 
-function App(): JSX.Element {
+const App: React.FC<{}> = () => {
     const colors = useColors();
     const settings = useSettings();
     const backgroundStyle = {
-        backgroundColor: colors.green,
+        backgroundColor: colors.backgroundGreen,
     };
 
     new StorageConnector();
@@ -33,13 +33,11 @@ function App(): JSX.Element {
                     }
                     backgroundColor={colors.green}
                 />
-                <LinearGradient colors={[colors.lighterGreen, colors.white]}>
-                    <Application />
-                </LinearGradient>
+                <Application />
             </Provider>
         </SafeAreaView>
     );
-}
+};
 
 export const Application: React.FC<{}> = () => {
     const currentView = useSelector(
@@ -53,6 +51,8 @@ export const Application: React.FC<{}> = () => {
         return <ResultsView />;
     } else if (currentView === ApplicationView.Settings) {
         return <SettingsView />;
+    } else if (currentView === ApplicationView.StartMessage) {
+        return <StartMessage />;
     } else {
         return <Text>Unknown error</Text>;
     }

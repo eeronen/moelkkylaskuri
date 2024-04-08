@@ -10,6 +10,7 @@ class Settings {
         dropTo25: true,
         colorTheme: undefined as "light" | "dark" | undefined,
         useLargerFontSize: false,
+        showStartGameMessage: true,
     };
     private changeListeners = new Set<() => void>();
 
@@ -30,6 +31,11 @@ class Settings {
 
     public set useLargerFontSize(v: boolean) {
         this.settings.useLargerFontSize = v;
+        this.onSettingsChanged();
+    }
+
+    public set showStartGameMessage(v: boolean) {
+        this.settings.showStartGameMessage = v;
         this.onSettingsChanged();
     }
 
