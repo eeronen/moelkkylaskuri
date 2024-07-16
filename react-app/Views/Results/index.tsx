@@ -8,11 +8,16 @@ import {Button} from "../Common/Buttons";
 import {Header} from "../Common/Header";
 import {useColors, useFontSizes} from "../Styles";
 import {getRankedPlayers} from "./utils";
+import {useSettings} from "../SettingsUtils";
 
 export const ResultsView: React.FC<{}> = () => {
     const styles = useStyles();
+    const {dropFromThreeMisses} = useSettings();
     const players = useSelector((state: StoreState) =>
-        getRankedPlayers(state.scores.present.playingPlayers),
+        getRankedPlayers(
+            state.scores.present.playingPlayers,
+            dropFromThreeMisses,
+        ),
     );
 
     return (

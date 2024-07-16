@@ -1,7 +1,10 @@
 import {ScoreItem} from "../../store/Scores";
 
-export const getRankedPlayers = (players: ScoreItem[]) => {
-    const sortedPlayers = sortPlayers(players);
+export const getRankedPlayers = (
+    players: ScoreItem[],
+    dropFromThreeMisses: boolean,
+) => {
+    const sortedPlayers = sortPlayers(players, dropFromThreeMisses);
 
     const rankedPlayers: ({
         playerName: string;
@@ -62,29 +65,46 @@ const enum Sort {
     SecondBeforeFirst = 1,
 }
 
-const sortPlayers = (players: ScoreItem[]) =>
+const sortPlayers = (players: ScoreItem[], dropFromThreeMisses: boolean) =>
     [...players].sort((player1, player2) => {
-        if (player1.misses === 3) {
-            if (player2.misses !== 3) {
+        // dropped players last
+        if (dropFromThreeMisses) {
+            if (player1.misses === 3 && player2.misses < 3) {
                 return Sort.SecondBeforeFirst;
-            } else if (player1.finishedOn === player2.finishedOn) {
-                return Sort.Equal;
-            } else if (player1.finishedOn! < player2.finishedOn!) {
-                return Sort.SecondBeforeFirst;
+            } else if (player1.misses < 3 && player2.misses === 3) {
+                return Sort.FirstBeforeSecond;
+            } else if (player1.misses === 3 && player2.misses === 3) {
+                // both dropped, so let's compare who dropped first
+                if (player1.finishedOn === player2.finishedOn) {
+                    return Sort.Equal;
+                } else {
+                    return player1.finishedOn! < player2.finishedOn!
+                        ? Sort.SecondBeforeFirst
+                        : Sort.FirstBeforeSecond;
+                }
+            }
+        }
+
+        if (player1.score === 50) {
+            if (player2.score === 50) {
+                // both got to 50 points, so let's see who got there first
+                if (player1.finishedOn === player2.finishedOn) {
+                    return Sort.Equal;
+                } else {
+                    return player1.finishedOn! < player2.finishedOn!
+                        ? Sort.FirstBeforeSecond
+                        : Sort.SecondBeforeFirst;
+                }
             } else {
                 return Sort.FirstBeforeSecond;
             }
+        }
+
+        if (player1.score > player2.score) {
+            return Sort.FirstBeforeSecond;
+        } else if (player1.score < player2.score) {
+            return Sort.SecondBeforeFirst;
         } else {
-            if (player2.misses === 3) {
-                return Sort.FirstBeforeSecond;
-            } else if (player1.score < player2.score) {
-                return Sort.SecondBeforeFirst;
-            } else if (player1.finishedOn === player2.finishedOn!) {
-                return Sort.Equal;
-            } else if (player1.finishedOn! < player2.finishedOn!) {
-                return Sort.FirstBeforeSecond;
-            } else {
-                return Sort.SecondBeforeFirst;
-            }
+            return Sort.Equal;
         }
     });
