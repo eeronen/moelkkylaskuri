@@ -1,15 +1,16 @@
 import React from "react";
 import {StyleSheet, TextInput, View, Text} from "react-native";
 import {useSelector} from "react-redux";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {playersActions} from "../../store/Players";
 import {useColors, useFontSizes} from "../Styles";
+import {useGetString} from "../../Localization/StringContext";
 
 export const NewPlayerInput: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
     const styles = useStyles();
     const colors = useColors();
+    const getString = useGetString();
     const existingPlayers = useSelector((state: StoreState) =>
         state.players.map(player => player.name),
     );
@@ -18,7 +19,7 @@ export const NewPlayerInput: React.FC<{}> = () => {
     const onChangeText = React.useCallback(
         (newValue: string) => {
             if (existingPlayers.includes(newValue)) {
-                setValidation(i18n.getString("playerAlreadyExists"));
+                setValidation(getString("playerAlreadyExists"));
             } else {
                 setValidation(null);
             }
@@ -44,7 +45,7 @@ export const NewPlayerInput: React.FC<{}> = () => {
                 )}
                 value={draftValue}
                 onChangeText={onChangeText}
-                placeholder={i18n.getString("newPlayerPlaceholder")}
+                placeholder={getString("newPlayerPlaceholder")}
                 placeholderTextColor={colors.gray}
                 onSubmitEditing={onSubmit}
                 blurOnSubmit={false}

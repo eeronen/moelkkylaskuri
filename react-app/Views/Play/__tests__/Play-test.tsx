@@ -1,8 +1,7 @@
 import * as React from "react";
 import {fireEvent, screen, within} from "@testing-library/react-native";
-import {Application} from "../../../../App";
 
-import {i18n} from "../../../Localization";
+import {defaultTexts} from "../../../Localization";
 import {
     TEST_PLAYER_NAME,
     getTestId,
@@ -55,9 +54,9 @@ describe("Playing view", () => {
         fireEvent(screen.getByText("10"), "press");
         fireEvent(screen.getByText("8"), "press");
         fireEvent(screen.getByText("5"), "press");
-        fireEvent(screen.getByText(i18n.getString("undo")), "press");
+        fireEvent(screen.getByText(defaultTexts["undo"]), "press");
 
-        expect(screen.getByText(i18n.getString("redo"))).toBeTruthy();
+        expect(screen.getByText(defaultTexts["redo"])).toBeTruthy();
 
         expect(
             within(
@@ -65,7 +64,7 @@ describe("Playing view", () => {
             ).getByText("10"),
         ).toBeTruthy();
 
-        fireEvent(screen.getByText(i18n.getString("redo")), "press");
+        fireEvent(screen.getByText(defaultTexts["redo"]), "press");
 
         expect(
             within(
@@ -73,7 +72,7 @@ describe("Playing view", () => {
             ).getByText("15"),
         ).toBeTruthy();
 
-        fireEvent(screen.getByText(i18n.getString("undo")), "press");
+        fireEvent(screen.getByText(defaultTexts["undo"]), "press");
         fireEvent(screen.getByText("3"), "press");
 
         expect(

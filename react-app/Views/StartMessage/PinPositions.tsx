@@ -2,15 +2,16 @@ import React from "react";
 import {StyleSheet, View, Text as TextComponent} from "react-native";
 import {useColors, useFontSizes} from "../Styles";
 import {Circle, Svg, Text} from "react-native-svg";
-import {i18n} from "../../Localization";
+import {useGetString} from "../../Localization/StringContext";
 
 export const PinPositions: React.FC<{}> = () => {
     const colors = useColors();
     const styles = useStyles();
+    const getString = useGetString();
     return (
         <View style={styles.container}>
             <TextComponent style={styles.headerText}>
-                {i18n.getString("pinPositionHeader")}
+                {getString("pinPositionHeader")}
             </TextComponent>
             <View style={styles.pins}>
                 <Svg height={"100%"} viewBox="0 0 200 180">

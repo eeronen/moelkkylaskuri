@@ -1,18 +1,21 @@
 import React from "react";
 import {StyleSheet, View} from "react-native";
 import {useSelector} from "react-redux";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {Button} from "../Common/Buttons";
 import {Header} from "../Common/Header";
 import {PlayerList} from "./PlayerList";
+import {useGetString} from "../../Localization/StringContext";
 
 export const AddPlayersView: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
     const canStartGame = useSelector(
         (state: StoreState) => state.scores.present.playingPlayers.length > 1,
     );
+
+    const getString = useGetString();
+
     const startGame = React.useCallback(() => {
         if (canStartGame) {
             dispatch(applicationActions.startGame());
@@ -25,10 +28,10 @@ export const AddPlayersView: React.FC<{}> = () => {
     return (
         <View style={styles.viewContainer}>
             <Header
-                title={i18n.getString("playerSelectionTitle")}
+                title={getString("playerSelectionTitle")}
                 buttons={[
                     {
-                        text: i18n.getString("openSettings"),
+                        text: getString("openSettings"),
                         onPress: openSettings,
                     },
                 ]}
@@ -36,7 +39,7 @@ export const AddPlayersView: React.FC<{}> = () => {
             <PlayerList />
             <View style={styles.footer}>
                 <Button onPress={startGame} disabled={!canStartGame}>
-                    {i18n.getString("startGame")}
+                    {getString("startGame")}
                 </Button>
             </View>
         </View>

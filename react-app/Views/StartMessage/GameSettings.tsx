@@ -1,12 +1,13 @@
 import React from "react";
 import {StyleSheet, Text, View} from "react-native";
 import {useColors, useFontSizes} from "../Styles";
-import {i18n} from "../../Localization";
 import {SettingToggle} from "../Common/SettingsToggle";
 import {settingsUtils, useSettings} from "../SettingsUtils";
+import {useGetString} from "../../Localization/StringContext";
 
 export const GameSettings: React.FC<{}> = () => {
     const styles = useStyles();
+    const getString = useGetString();
 
     const {dropFromThreeMisses, showStartGameMessage} = useSettings();
 
@@ -20,14 +21,14 @@ export const GameSettings: React.FC<{}> = () => {
 
     return (
         <View style={styles.container}>
-            <Text style={styles.header}>{i18n.getString("gameSettings")}</Text>
+            <Text style={styles.header}>{getString("gameSettings")}</Text>
             <SettingToggle
-                name={i18n.getString("dropFromThreeMisses")}
+                name={getString("dropFromThreeMisses")}
                 onToggle={toggleDropFromThreeMisses}
                 value={dropFromThreeMisses}
             />
             <SettingToggle
-                name={i18n.getString("showStartGameMessage")}
+                name={getString("showStartGameMessage")}
                 onToggle={toggleShowStartGameMessage}
                 value={showStartGameMessage}
             />

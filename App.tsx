@@ -12,6 +12,7 @@ import {StorageConnector} from "./react-app/Views/StorageConnector";
 import {SettingsView} from "./react-app/Views/Settings";
 import {useSettings} from "./react-app/Views/SettingsUtils";
 import {StartMessage} from "./react-app/Views/StartMessage";
+import {StringsProvider} from "./react-app/Localization/StringContext";
 
 const App: React.FC<{}> = () => {
     const colors = useColors();
@@ -25,15 +26,17 @@ const App: React.FC<{}> = () => {
     return (
         <SafeAreaView style={backgroundStyle}>
             <Provider store={store}>
-                <StatusBar
-                    barStyle={
-                        settings.colorTheme === "light"
-                            ? "light-content"
-                            : "dark-content"
-                    }
-                    backgroundColor={colors.green}
-                />
-                <Application />
+                <StringsProvider>
+                    <StatusBar
+                        barStyle={
+                            settings.colorTheme === "light"
+                                ? "light-content"
+                                : "dark-content"
+                        }
+                        backgroundColor={colors.green}
+                    />
+                    <Application />
+                </StringsProvider>
             </Provider>
         </SafeAreaView>
     );

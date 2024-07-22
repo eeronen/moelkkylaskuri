@@ -1,7 +1,6 @@
 import React from "react";
 import {ScrollView, StyleSheet, Text, View} from "react-native";
 import {useSelector} from "react-redux";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {Button} from "../Common/Buttons";
@@ -9,9 +8,11 @@ import {Header} from "../Common/Header";
 import {useColors, useFontSizes} from "../Styles";
 import {getRankedPlayers} from "./utils";
 import {useSettings} from "../SettingsUtils";
+import {useGetString} from "../../Localization/StringContext";
 
 export const ResultsView: React.FC<{}> = () => {
     const styles = useStyles();
+    const getString = useGetString();
     const {dropFromThreeMisses} = useSettings();
     const players = useSelector((state: StoreState) =>
         getRankedPlayers(
@@ -22,7 +23,7 @@ export const ResultsView: React.FC<{}> = () => {
 
     return (
         <View style={styles.container}>
-            <Header title={i18n.getString("resultsHeader")} buttons={[]} />
+            <Header title={getString("resultsHeader")} buttons={[]} />
             <ScrollView contentContainerStyle={styles.scoreBoardContainer}>
                 {players.map(player => (
                     <View style={styles.scoreContainer} key={player.playerName}>
@@ -36,12 +37,10 @@ export const ResultsView: React.FC<{}> = () => {
                                 </Text>
                                 <View style={styles.KPIContainer}>
                                     <Text style={styles.KPIText}>
-                                        {i18n.getString("average")}:{" "}
-                                        {player.average}
+                                        {getString("average")}: {player.average}
                                     </Text>
                                     <Text style={styles.KPIText}>
-                                        {i18n.getString("misses")}:{" "}
-                                        {player.misses}
+                                        {getString("misses")}: {player.misses}
                                     </Text>
                                 </View>
                             </View>
@@ -57,6 +56,7 @@ export const ResultsView: React.FC<{}> = () => {
 
 const Footer: React.FC<{}> = () => {
     const styles = useStyles();
+    const getString = useGetString();
     const dispatch = useAppDispatch();
     const returnToStart = React.useCallback(
         () => dispatch(applicationActions.returnToStart()),
@@ -68,9 +68,9 @@ const Footer: React.FC<{}> = () => {
     );
     return (
         <View style={styles.footer}>
-            <Button onPress={startGame}>{i18n.getString("playAgain")}</Button>
+            <Button onPress={startGame}>{getString("playAgain")}</Button>
             <Button onPress={returnToStart}>
-                {i18n.getString("returnToStart")}
+                {getString("returnToStart")}
             </Button>
         </View>
     );

@@ -5,11 +5,9 @@ import {
     Text,
     TextInput,
     TouchableOpacity,
-    TouchableWithoutFeedback,
     View,
 } from "react-native";
 import {useSelector} from "react-redux";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {playersActions} from "../../store/Players";
@@ -18,6 +16,7 @@ import {AddIcon, DeleteIcon, EditIcon} from "../Common/Icons";
 import {useColors, useFontSizes} from "../Styles";
 import {NewPlayerInput} from "./NewPlayerInput";
 import {getTestId} from "../../../testUtils";
+import {useGetString} from "../../Localization/StringContext";
 
 export const NonPlayingPlayerList: React.FC<{}> = () => {
     const styles = useStyles();
@@ -79,6 +78,7 @@ const PlayerRow: React.FC<{playerName: string}> = ({playerName}) => {
 
 const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const styles = useStyles();
     const existingPlayers = useSelector((state: StoreState) =>
         state.players.map(player => player.name),
@@ -88,7 +88,7 @@ const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
     const onChangeText = React.useCallback(
         (newValue: string) => {
             if (existingPlayers.includes(newValue) && newValue !== playerName) {
-                setValidation(i18n.getString("playerAlreadyExists"));
+                setValidation(getString("playerAlreadyExists"));
             } else {
                 setValidation(null);
             }

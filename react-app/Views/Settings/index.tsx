@@ -1,14 +1,16 @@
 import React from "react";
 import {StyleSheet, View} from "react-native";
-import {i18n} from "../../Localization";
 import {useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {Header} from "../Common/Header";
 import {settingsUtils, useSettings} from "../SettingsUtils";
 import {SettingToggle} from "../Common/SettingsToggle";
+import {LanguageSelector} from "./LanguageSelector";
+import {useGetString} from "../../Localization/StringContext";
 
 export const SettingsView: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const {
         dropFromThreeMisses,
         colorTheme,
@@ -40,27 +42,28 @@ export const SettingsView: React.FC<{}> = () => {
     return (
         <View>
             <Header
-                title={i18n.getString("settings")}
-                buttons={[{text: i18n.getString("back"), onPress: goBack}]}
+                title={getString("settings")}
+                buttons={[{text: getString("back"), onPress: goBack}]}
             />
             <View style={styles.body}>
+                <LanguageSelector />
                 <SettingToggle
-                    name={i18n.getString("dropFromThreeMisses")}
+                    name={getString("dropFromThreeMisses")}
                     onToggle={toggleDropFromThreeMisses}
                     value={dropFromThreeMisses}
                 />
                 <SettingToggle
-                    name={i18n.getString("useDarkTheme")}
+                    name={getString("useDarkTheme")}
                     onToggle={toggleColorTheme}
                     value={colorTheme === "dark"}
                 />
                 <SettingToggle
-                    name={i18n.getString("useLargeFont")}
+                    name={getString("useLargeFont")}
                     onToggle={toggleUseLargerFontSize}
                     value={useLargerFontSize}
                 />
                 <SettingToggle
-                    name={i18n.getString("showStartGameMessage")}
+                    name={getString("showStartGameMessage")}
                     onToggle={toggleShowStartGameMessage}
                     value={showStartGameMessage}
                 />

@@ -1,15 +1,16 @@
 import React from "react";
 import {StyleSheet, View} from "react-native";
 import {useSelector} from "react-redux";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {Header} from "../Common/Header";
 import {ScoreBoard} from "./ScoreBoard";
 import {ScoreButtons} from "./ScoreButtons";
+import {useGetString} from "../../Localization/StringContext";
 
 export const PlayView: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const endGame = React.useCallback(
         () => dispatch(applicationActions.endGame()),
         [dispatch],
@@ -31,10 +32,8 @@ export const PlayView: React.FC<{}> = () => {
     return (
         <View style={styles.container}>
             <Header
-                title={i18n.getString("gameHeader")}
-                buttons={[
-                    {text: i18n.getString("endGameButton"), onPress: endGame},
-                ]}
+                title={getString("gameHeader")}
+                buttons={[{text: getString("endGameButton"), onPress: endGame}]}
             />
             <ScoreBoard />
             <ScoreButtons />

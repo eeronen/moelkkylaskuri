@@ -1,15 +1,15 @@
 import React from "react";
-import {ScrollView, StyleSheet, View} from "react-native";
+import {StyleSheet, View} from "react-native";
 import {useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {PinPositions} from "./PinPositions";
 import {Button} from "../Common/Buttons";
-import {i18n} from "../../Localization";
 import {GameSettings} from "./GameSettings";
-import {Header} from "../Common/Header";
+import {useGetString} from "../../Localization/StringContext";
 
 export const StartMessage: React.FC<{}> = () => {
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const startGame = React.useCallback(() => {
         dispatch(applicationActions.startGame());
     }, []);
@@ -28,11 +28,9 @@ export const StartMessage: React.FC<{}> = () => {
             </View>
             <View style={styles.buttons}>
                 <Button onPress={goBack} isSecondary={true}>
-                    {i18n.getString("back")}
+                    {getString("back")}
                 </Button>
-                <Button onPress={startGame}>
-                    {i18n.getString("startGame")}
-                </Button>
+                <Button onPress={startGame}>{getString("startGame")}</Button>
             </View>
         </View>
     );

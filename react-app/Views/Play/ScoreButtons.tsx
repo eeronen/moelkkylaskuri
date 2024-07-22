@@ -1,10 +1,10 @@
 import React from "react";
 import {Pressable, StyleSheet, Text, View} from "react-native";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {scoreActions} from "../../store/Scores";
 import {useColors, useFontSizes} from "../Styles";
 import {useSelector} from "react-redux";
+import {useGetString} from "../../Localization/StringContext";
 
 export const ScoreButtons: React.FC<{}> = () => {
     const styles = useStyles();
@@ -45,6 +45,7 @@ export const ScoreButtons: React.FC<{}> = () => {
 
 const ScoreButton: React.FC<{number: number}> = ({number}) => {
     const styles = useStyles();
+    const getString = useGetString();
     const dispatch = useAppDispatch();
     const addThrow = React.useCallback(() => {
         dispatch(scoreActions.addThrow(number));
@@ -52,7 +53,7 @@ const ScoreButton: React.FC<{number: number}> = ({number}) => {
     return (
         <Pressable style={styles.button} onPress={addThrow}>
             <Text style={styles.buttonText}>
-                {number !== 0 ? number : i18n.getString("miss")}
+                {number !== 0 ? number : getString("miss")}
             </Text>
         </Pressable>
     );
@@ -61,6 +62,7 @@ const ScoreButton: React.FC<{number: number}> = ({number}) => {
 const UndoButton: React.FC<{}> = () => {
     const styles = useStyles();
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const canUndo = useSelector(
         (state: StoreState) => state.scores.past.length !== 0,
     );
@@ -74,7 +76,7 @@ const UndoButton: React.FC<{}> = () => {
                 canUndo ? {} : {opacity: 0},
             )}
             onPress={undo}>
-            <Text style={styles.buttonText}>{i18n.getString("undo")}</Text>
+            <Text style={styles.buttonText}>{getString("undo")}</Text>
         </Pressable>
     );
 };
@@ -82,6 +84,7 @@ const UndoButton: React.FC<{}> = () => {
 const RedoButton: React.FC<{}> = () => {
     const styles = useStyles();
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const canRedo = useSelector(
         (state: StoreState) => state.scores.future.length !== 0,
     );
@@ -95,7 +98,7 @@ const RedoButton: React.FC<{}> = () => {
                 canRedo ? {} : {opacity: 0},
             )}
             onPress={undo}>
-            <Text style={styles.buttonText}>{i18n.getString("redo")}</Text>
+            <Text style={styles.buttonText}>{getString("redo")}</Text>
         </Pressable>
     );
 };

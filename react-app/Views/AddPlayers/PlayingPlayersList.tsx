@@ -4,20 +4,19 @@ import {
     Text,
     Pressable,
     StyleSheet,
-    TouchableWithoutFeedback,
-    TouchableHighlight,
     TouchableOpacity,
 } from "react-native";
 import {useSelector} from "react-redux";
-import {i18n} from "../../Localization";
 import {StoreState, useAppDispatch} from "../../store";
 import {Direction, scoreActions} from "../../store/Scores";
 import {UpIcon, DownIcon, DeleteIcon} from "../Common/Icons";
 import {useColors, useFontSizes} from "../Styles";
 import {getTestId} from "../../../testUtils";
+import {useGetString} from "../../Localization/StringContext";
 
 export const PlayingPlayerList: React.FC<{}> = () => {
     const styles = useStyles();
+    const getString = useGetString();
     const playingPlayers = useSelector(
         (state: StoreState) => state.scores.present.playingPlayers,
     );
@@ -26,7 +25,7 @@ export const PlayingPlayerList: React.FC<{}> = () => {
         return (
             <View style={styles.playingPlayersContainer}>
                 <Text style={styles.noPlayers}>
-                    {i18n.getString("noPlayersSelected")}
+                    {getString("noPlayersSelected")}
                 </Text>
             </View>
         );

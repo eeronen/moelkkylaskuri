@@ -112,3 +112,33 @@ export const PlaceholderIcon: React.FC<{color?: string; size?: number}> = ({
         </Svg>
     );
 };
+
+export const LanguageIcon: React.FC<{color?: string; size?: number}> = ({
+    color = defaultIconColor,
+    size = defaultIconSize,
+}) => {
+    return (
+        <Svg viewBox="0 0 100 100" width={size} height={size}>
+            <Circle
+                cx={50}
+                cy={50}
+                r={45}
+                fill="transparent"
+                strokeWidth={8}
+                stroke={color}
+            />
+            <Path
+                d="M5,35 L95,35  M5,65 L95,65"
+                stroke={color}
+                strokeWidth={8}
+                fill="transparent"
+            />
+            <Path
+                d="M50,5 Q90,50 50,95 Q10,50 50,5"
+                stroke={color}
+                strokeWidth={8}
+                fill="transparent"
+            />
+        </Svg>
+    );
+};

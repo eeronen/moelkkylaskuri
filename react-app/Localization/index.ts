@@ -1,6 +1,4 @@
-import {findBestAvailableLanguage} from "react-native-localize";
-
-const defaultTexts = {
+const finnishTexts = {
     playingPlayersTitle: "Pelaavat pelaajat",
     nonPlayingPlayersTitle: "Muut pelaajat",
     noPlayersSelected: "Ei pelaajia",
@@ -29,58 +27,47 @@ const defaultTexts = {
     showStartGameMessage: "Näytä ohjeet ja pika-asetukset ennen peliä",
     gameSettings: "Pelin asetukset",
     startMessageHeader: "Pelin aloitus",
+    selectLanguage: "Valitse kieli",
 };
 
-const TEXTS: {[localeName: string]: typeof defaultTexts} = {
-    default: defaultTexts,
-    fi: defaultTexts,
-    en: {
-        playingPlayersTitle: "Playing players",
-        nonPlayingPlayersTitle: "Other players",
-        noPlayersSelected: "No players selected",
-        newPlayerPlaceholder: "New player",
-        playerSelectionTitle: "Select players",
-        startGame: "Start game",
-        miss: "Miss",
-        gameHeader: "Game ongoing",
-        endGameButton: "End game",
-        playAgain: "Play again",
-        returnToStart: "Return to start",
-        resultsHeader: "Results",
-        openSettings: "Settings",
-        dropFromThreeMisses: "Drop from three misses",
-        dropTo25: "Drop to 25 points when over",
-        settings: "Settings",
-        back: "Go back",
-        useDarkTheme: "Use dark color theme",
-        useLargeFont: "Use large font size",
-        average: "Average",
-        misses: "Misses",
-        undo: "Undo",
-        redo: "Redo",
-        playerAlreadyExists: "Player with the same name already exists",
-        pinPositionHeader: "Arrange the pins into starting position",
-        showStartGameMessage: "Show help and quick settings before game",
-        gameSettings: "Game settings",
-        startMessageHeader: "Starting game",
-    },
+const englishTexts = {
+    playingPlayersTitle: "Playing players",
+    nonPlayingPlayersTitle: "Other players",
+    noPlayersSelected: "No players selected",
+    newPlayerPlaceholder: "New player",
+    playerSelectionTitle: "Select players",
+    startGame: "Start game",
+    miss: "Miss",
+    gameHeader: "Game ongoing",
+    endGameButton: "End game",
+    playAgain: "Play again",
+    returnToStart: "Return to start",
+    resultsHeader: "Results",
+    openSettings: "Settings",
+    dropFromThreeMisses: "Drop from three misses",
+    dropTo25: "Drop to 25 points when over",
+    settings: "Settings",
+    back: "Go back",
+    useDarkTheme: "Use dark color theme",
+    useLargeFont: "Use large font size",
+    average: "Average",
+    misses: "Misses",
+    undo: "Undo",
+    redo: "Redo",
+    playerAlreadyExists: "Player with the same name already exists",
+    pinPositionHeader: "Arrange the pins into starting position",
+    showStartGameMessage: "Show help and quick settings before game",
+    gameSettings: "Game settings",
+    startMessageHeader: "Starting game",
+    selectLanguage: "Select language",
 };
 
-class Localization {
-    private currentStrings: {[key: string]: string};
-    constructor() {
-        const bestLocalization = findBestAvailableLanguage(
-            Object.keys(TEXTS),
-        ) || {languageTag: "default", isRTL: false};
-        this.currentStrings =
-            TEXTS[bestLocalization.languageTag] || TEXTS["default"];
-    }
+export const defaultTexts = englishTexts;
 
-    getString(key: keyof typeof defaultTexts) {
-        return (
-            this.currentStrings[key] || defaultTexts[key] || "<" + "key" + ">"
-        );
-    }
-}
+export const TEXTS: {[localeName: string]: typeof englishTexts} = {
+    default: englishTexts,
+    fi: finnishTexts,
+    en: englishTexts,
+};
 
-export const i18n = new Localization();
+export type StringKey = keyof typeof defaultTexts;

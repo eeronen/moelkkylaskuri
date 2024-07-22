@@ -1,6 +1,8 @@
 import React from "react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {Appearance} from "react-native";
+import {findBestAvailableLanguage} from "react-native-localize";
+import {TEXTS} from "../Localization";
 
 const SETTINGS_KEY = "settings";
 
@@ -11,6 +13,7 @@ class Settings {
         colorTheme: undefined as "light" | "dark" | undefined,
         useLargerFontSize: false,
         showStartGameMessage: true,
+        language: "eng",
     };
     private changeListeners = new Set<() => void>();
 
@@ -39,10 +42,21 @@ class Settings {
         this.onSettingsChanged();
     }
 
+    public set language(v: string) {
+        this.settings.language = v;
+        this.onSettingsChanged();
+    }
+
     constructor() {
         this.addChangeListener = this.addChangeListener.bind(this);
         this.removeChangeListener = this.removeChangeListener.bind(this);
         this.getSettings = this.getSettings.bind(this);
+
+        const bestLocalization = findBestAvailableLanguage(
+            Object.keys(TEXTS),
+        ) || {languageTag: "default", isRTL: false};
+        this.settings.language = bestLocalization.languageTag;
+
         this.initializeSettings();
     }
 

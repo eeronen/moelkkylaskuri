@@ -1,7 +1,7 @@
 import {fireEvent, screen} from "@testing-library/react-native";
 import * as React from "react";
 
-import {i18n} from "../../../Localization";
+import {defaultTexts} from "../../../Localization";
 import {
     TEST_PLAYER_NAME,
     getTestId,
@@ -15,33 +15,33 @@ describe("Add players view", () => {
     it("Should show indication that there is no players", () => {
         render(<AddPlayersView />);
         expect(
-            screen.getByText(i18n.getString("noPlayersSelected")),
+            screen.getByText(defaultTexts["noPlayersSelected"]),
         ).toBeTruthy();
     });
 
     it("Should have input for new players", () => {
         render(<AddPlayersView />);
         expect(
-            screen.getByPlaceholderText(i18n.getString("newPlayerPlaceholder")),
+            screen.getByPlaceholderText(defaultTexts["newPlayerPlaceholder"]),
         ).toBeTruthy();
     });
 
     it("Should add new players", () => {
         render(<AddPlayersView />);
         expect(
-            screen.getByText(i18n.getString("noPlayersSelected")),
+            screen.getByText(defaultTexts["noPlayersSelected"]),
         ).toBeTruthy();
         fireEvent.changeText(
-            screen.getByPlaceholderText(i18n.getString("newPlayerPlaceholder")),
+            screen.getByPlaceholderText(defaultTexts["newPlayerPlaceholder"]),
             "Player1",
         );
         fireEvent(
-            screen.getByPlaceholderText(i18n.getString("newPlayerPlaceholder")),
+            screen.getByPlaceholderText(defaultTexts["newPlayerPlaceholder"]),
             "submitEditing",
         );
         expect(screen.getByText("Player1")).toBeTruthy();
         expect(
-            screen.queryByText(i18n.getString("noPlayersSelected")),
+            screen.queryByText(defaultTexts["noPlayersSelected"]),
         ).toBeFalsy();
     });
 
@@ -64,7 +64,7 @@ describe("Add players view", () => {
         );
 
         expect(
-            screen.queryByText(i18n.getString("noPlayersSelected")),
+            screen.queryByText(defaultTexts["noPlayersSelected"]),
         ).toBeTruthy();
     });
 
@@ -75,7 +75,7 @@ describe("Add players view", () => {
 
         render(<AddPlayersView />, store);
         expect(
-            screen.queryByText(i18n.getString("noPlayersSelected")),
+            screen.queryByText(defaultTexts["noPlayersSelected"]),
         ).toBeTruthy();
 
         fireEvent(
@@ -86,7 +86,7 @@ describe("Add players view", () => {
             screen.queryByTestId(getTestId(TEST_PLAYER_NAME + 0, "remove")),
         ).toBeTruthy();
         expect(
-            screen.queryByText(i18n.getString("noPlayersSelected")),
+            screen.queryByText(defaultTexts["noPlayersSelected"]),
         ).toBeFalsy();
     });
 
