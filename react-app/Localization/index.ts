@@ -28,6 +28,9 @@ const finnishTexts = {
     gameSettings: "Pelin asetukset",
     startMessageHeader: "Pelin aloitus",
     selectLanguage: "Valitse kieli",
+    continueGame: "Jatka peliä",
+    dismiss: "Ohita",
+    unfinishedGameFound: "Haluatko jatkaa kesken jäänyttä peliä?",
 };
 
 const englishTexts = {
@@ -60,6 +63,9 @@ const englishTexts = {
     gameSettings: "Game settings",
     startMessageHeader: "Starting game",
     selectLanguage: "Select language",
+    continueGame: "Continue game",
+    dismiss: "Dismiss",
+    unfinishedGameFound: "Do you want to continue the unfinished game?",
 };
 
 export const defaultTexts = englishTexts;

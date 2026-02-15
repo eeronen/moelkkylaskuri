@@ -16,8 +16,12 @@ const applicationSlice = createSlice({
         currentView: ApplicationView.PlayerSelection,
         previousViews: [] as ApplicationView[],
         editedPlayerName: null as null | string,
+        currentGameId: -1 as number,
     },
     reducers: {
+        setCurrentGameId: (state, action: PayloadAction<number>) => {
+            state.currentGameId = action.payload;
+        },
         startGame: state => {
             state.previousViews.unshift(state.currentView);
             if (
@@ -28,6 +32,10 @@ const applicationSlice = createSlice({
             } else {
                 state.currentView = ApplicationView.Playing;
             }
+        },
+        goToPlayingView: state => {
+            state.previousViews.unshift(state.currentView);
+            state.currentView = ApplicationView.Playing;
         },
         openSettings: state => {
             state.previousViews.unshift(state.currentView);

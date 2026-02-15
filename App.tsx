@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useEffect} from "react";
 import {SafeAreaView, StatusBar, Text} from "react-native";
 
 import {Provider, useSelector} from "react-redux";
@@ -8,11 +8,19 @@ import {AddPlayersView} from "./react-app/Views/AddPlayers";
 import {useColors} from "./react-app/Views/Styles";
 import {PlayView} from "./react-app/Views/Play";
 import {ResultsView} from "./react-app/Views/Results";
-import {StorageConnector} from "./react-app/Views/StorageConnector";
 import {SettingsView} from "./react-app/Views/Settings";
 import {useSettings} from "./react-app/Views/SettingsUtils";
 import {StartMessage} from "./react-app/Views/StartMessage";
 import {StringsProvider} from "./react-app/Localization/StringContext";
+import {getPlayers} from "./react-app/Views/Database/Players";
+import {playersActions} from "./react-app/store/Players";
+import {initializeDatabase} from "./react-app/Views/Database/utils/CreateDatabase";
+import {runMaintenanceIfNeeded} from "./react-app/Views/Database/utils/DatabaseMaintenance";
+
+initializeDatabase();
+
+// Run database maintenance if needed (once per week)
+runMaintenanceIfNeeded();
 
 const App: React.FC<{}> = () => {
     const colors = useColors();
@@ -21,7 +29,11 @@ const App: React.FC<{}> = () => {
         backgroundColor: colors.backgroundGreen,
     };
 
-    new StorageConnector();
+    useEffect(() => {
+        getPlayers().then(players => {
+            store.dispatch(playersActions.initializePlayers(players));
+        });
+    }, []);
 
     return (
         <SafeAreaView style={backgroundStyle}>

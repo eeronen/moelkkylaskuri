@@ -16,7 +16,7 @@ export const enum Direction {
     Down,
 }
 
-interface ScoresState {
+export interface ScoresState {
     currentThrower: number;
     roundNumber: number;
     playingPlayers: ScoreItem[];
@@ -34,6 +34,11 @@ const scoresSlice = createSlice({
         future: [] as ScoresState[],
     },
     reducers: {
+        oldGameResumed: (state, action: PayloadAction<ScoresState>) => {
+            state.past = [];
+            state.present = action.payload;
+            state.future = [];
+        },
         addPlayerToGame: (state, action: PayloadAction<string>) => {
             state.present.playingPlayers.push({
                 playerName: action.payload,
