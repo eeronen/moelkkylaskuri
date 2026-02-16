@@ -1,9 +1,7 @@
 module.exports = {
-    arrowParens: 'avoid',
-    bracketSameLine: true,
-    bracketSpacing: false,
+    arrowParens: "avoid",
     singleQuote: false,
-    trailingComma: 'all',
+    trailingComma: "all",
     tabWidth: 4,
     maxLineLenght: 100,
 };

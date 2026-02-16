@@ -1,21 +1,21 @@
-import React, {useEffect} from "react";
-import {SafeAreaView, StatusBar, Text} from "react-native";
+import React, { useEffect } from "react";
+import { SafeAreaView, StatusBar, Text } from "react-native";
 
-import {Provider, useSelector} from "react-redux";
-import {store, StoreState} from "./react-app/store";
-import {ApplicationView} from "./react-app/store/Application";
-import {AddPlayersView} from "./react-app/Views/AddPlayers";
-import {useColors} from "./react-app/Views/Styles";
-import {PlayView} from "./react-app/Views/Play";
-import {ResultsView} from "./react-app/Views/Results";
-import {SettingsView} from "./react-app/Views/Settings";
-import {useSettings} from "./react-app/Views/SettingsUtils";
-import {StartMessage} from "./react-app/Views/StartMessage";
-import {StringsProvider} from "./react-app/Localization/StringContext";
-import {getPlayers} from "./react-app/Views/Database/Players";
-import {playersActions} from "./react-app/store/Players";
-import {initializeDatabase} from "./react-app/Views/Database/utils/CreateDatabase";
-import {runMaintenanceIfNeeded} from "./react-app/Views/Database/utils/DatabaseMaintenance";
+import { Provider, useSelector } from "react-redux";
+import { store, StoreState } from "./react-app/store";
+import { ApplicationView } from "./react-app/store/Application";
+import { AddPlayersView } from "./react-app/Views/AddPlayers";
+import { useColors } from "./react-app/Views/Styles";
+import { PlayView } from "./react-app/Views/Play";
+import { ResultsView } from "./react-app/Views/Results";
+import { SettingsView } from "./react-app/Views/Settings";
+import { useSettings } from "./react-app/Views/SettingsUtils";
+import { StartMessage } from "./react-app/Views/StartMessage";
+import { StringsProvider } from "./react-app/Localization/StringContext";
+import { getPlayers } from "./react-app/Views/Database/Players";
+import { playersActions } from "./react-app/store/Players";
+import { initializeDatabase } from "./react-app/Views/Database/utils/CreateDatabase";
+import { runMaintenanceIfNeeded } from "./react-app/Views/Database/utils/DatabaseMaintenance";
 
 initializeDatabase();
 
