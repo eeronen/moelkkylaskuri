@@ -8,3 +8,11 @@ jest.mock("react-native-localize", () => ({
 jest.mock("react-native-linear-gradient", () => ({
     LinearGradient: () => Fragment,
 }));
+
+// Mock database initialization functions
+jest.mock("./react-app/Views/Database/utils/CreateDatabase", () => ({
+    initializeDatabase: jest.fn(),
+}));
+jest.mock("./react-app/Views/Database/utils/DatabaseMaintenance", () => ({
+    runMaintenanceIfNeeded: jest.fn(),
+}));

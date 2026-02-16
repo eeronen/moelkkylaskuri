@@ -4,11 +4,14 @@ import {StoreState, makeStore} from "./react-app/store";
 import {Provider} from "react-redux";
 import {Store} from "@reduxjs/toolkit";
 import {playersActions} from "./react-app/store/Players";
+import {StringsProvider} from "./react-app/Localization/StringContext";
 
 const ProviderWrapper: React.FC<
     React.PropsWithChildren<{store?: Store<StoreState>}>
 > = props => (
-    <Provider store={props.store ?? makeStore()}>{props.children}</Provider>
+    <Provider store={props.store ?? makeStore()}>
+        <StringsProvider>{props.children}</StringsProvider>
+    </Provider>
 );
 
 export const render = (
