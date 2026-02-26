@@ -9,6 +9,11 @@ jest.mock("react-native-linear-gradient", () => ({
     LinearGradient: () => Fragment,
 }));
 
+// Mock expo-sqlite
+jest.mock("expo-sqlite", () => ({
+    openDatabaseSync: jest.fn(),
+}));
+
 // Mock database initialization functions
 jest.mock("./react-app/Views/Database/utils/CreateDatabase", () => ({
     initializeDatabase: jest.fn(),

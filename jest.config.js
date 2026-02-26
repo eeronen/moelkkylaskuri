@@ -1,18 +1,21 @@
-const {defaults: tsjPreset} = require("ts-jest/presets");
+const { defaults: tsjPreset } = require('ts-jest/presets');
 
 /** @type {import('ts-jest').JestConfigWithTsJest} */
 module.exports = {
-    ...tsjPreset,
-    preset: "react-native",
-    transform: {
-        "^.+\\.jsx$": "babel-jest",
-        "^.+\\.tsx?$": [
-            "ts-jest",
-            {
-                tsconfig: "tsconfig.spec.json",
-            },
-        ],
-    },
-    moduleFileExtensions: ["ts", "tsx", "js", "jsx", "json", "node"],
-    setupFiles: ["./testSetup.ts"],
+  ...tsjPreset,
+  preset: 'react-native',
+  transform: {
+    '^.+\\.jsx$': 'babel-jest',
+    '^.+\\.tsx?$': [
+      'ts-jest',
+      {
+        tsconfig: 'tsconfig.spec.json',
+      },
+    ],
+  },
+  moduleFileExtensions: ['ts', 'tsx', 'js', 'jsx', 'json', 'node'],
+  setupFiles: ['./testSetup.ts'],
+  transformIgnorePatterns: [
+    'node_modules/(?!((jest-)?react-native|@react-native(-community)?|expo-sqlite)/)',
+  ],
 };
