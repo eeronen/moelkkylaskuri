@@ -20,7 +20,7 @@ export const LanguageSelector: React.FC<{}> = () => {
     const [isSelectorOpen, setIsSelectorOpen] = React.useState(false);
 
     const setLanguage = React.useCallback((language: string) => {
-        settingsUtils.language = language;
+        settingsUtils.language = language as "default" | "en" | "fi";
         setIsSelectorOpen(false);
     }, []);
 

@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Molkkylaskuri",
+    "name": "Mölkkylaskuri",
     "slug": "Molkkylaskuri",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -20,7 +20,7 @@
       },
       "edgeToEdgeEnabled": true,
       "predictiveBackGestureEnabled": false,
-      "package": "com.anonymous.Molkkylaskuri"
+      "package": "eeronen.molkkylaskuri"
     },
     "web": {
       "output": "static",
@@ -40,7 +40,8 @@
           }
         }
       ],
-      "expo-localization"
+      "expo-localization",
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,
