@@ -1,0 +1,87 @@
+import React from "react";
+import {StyleSheet, Text, TextInput, View} from "react-native";
+import {useSelector} from "react-redux";
+import {useGetString} from "../../Localization/StringContext";
+import {StoreState, useAppDispatch} from "../../store";
+import {playersActions} from "../../store/Players";
+import {useColors, useFontSizes} from "../Styles";
+
+export const NewPlayerInput: React.FC<{}> = () => {
+    const getString = useGetString();
+    const dispatch = useAppDispatch();
+    const styles = useStyles();
+    const colors = useColors();
+    const existingPlayers = useSelector((state: StoreState) =>
+        state.players.map(player => player.name),
+    );
+    const [draftValue, setDraftValue] = React.useState("");
+    const [validation, setValidation] = React.useState<null | string>(null);
+
+    const onChangeText = React.useCallback(
+        (newValue: string) => {
+            if (existingPlayers.includes(newValue)) {
+                setValidation(getString("playerAlreadyExists"));
+            } else {
+                setValidation(null);
+            }
+            setDraftValue(newValue);
+        },
+        [setDraftValue, existingPlayers, getString],
+    );
+
+    const onSubmit = React.useCallback(() => {
+        if (draftValue === "" || validation !== null) {
+            return;
+        }
+
+        dispatch(playersActions.addPlayer(draftValue));
+        setDraftValue("");
+    }, [dispatch, draftValue, validation]);
+
+    return (
+        <View>
+            <Text style={styles.validationText}>{validation}</Text>
+            <TextInput
+                style={[
+                    styles.playerNameInput,
+                    validation !== null ? styles.invalidPlayerNameInput : {},
+                ]}
+                value={draftValue}
+                onChangeText={onChangeText}
+                placeholder={getString("newPlayerPlaceholder")}
+                placeholderTextColor={colors.gray}
+                onSubmitEditing={onSubmit}
+                blurOnSubmit={false}
+                clearButtonMode="while-editing"
+            />
+        </View>
+    );
+};
+
+const useStyles = () => {
+    const colors = useColors();
+    const fontSize = useFontSizes();
+    return StyleSheet.create({
+        validationText: {
+            color: colors.red,
+            fontSize: fontSize.small,
+            marginLeft: 10,
+            height: 16,
+        },
+        playerNameInput: {
+            flex: 1,
+            marginLeft: 10,
+            marginRight: 10,
+            borderBottomWidth: 1,
+            borderBottomColor: colors.lightGray,
+            fontSize: fontSize.default,
+            color: colors.black,
+            padding: 10,
+        },
+        invalidPlayerNameInput: {
+            borderColor: colors.red,
+            borderBottomColor: colors.red,
+            borderWidth: 1,
+        },
+    });
+};
