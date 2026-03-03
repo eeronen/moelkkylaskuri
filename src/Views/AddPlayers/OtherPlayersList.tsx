@@ -8,6 +8,7 @@ import {
     View,
 } from "react-native";
 import {useSelector} from "react-redux";
+import {useGetString} from "../../Localization/StringContext";
 import {StoreState, useAppDispatch} from "../../store";
 import {applicationActions} from "../../store/Application";
 import {playersActions} from "../../store/Players";
@@ -76,6 +77,7 @@ const PlayerRow: React.FC<{playerName: string}> = ({playerName}) => {
 
 const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
     const dispatch = useAppDispatch();
+    const getString = useGetString();
     const styles = useStyles();
     const existingPlayers = useSelector((state: StoreState) =>
         state.players.map(player => player.name),
@@ -86,13 +88,13 @@ const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
     const onChangeText = React.useCallback(
         (newValue: string) => {
             if (existingPlayers.includes(newValue) && newValue !== playerName) {
-                setValidation("Player already exists");
+                setValidation(getString("playerAlreadyExists"));
             } else {
                 setValidation(null);
             }
             setDraftValue(newValue);
         },
-        [setDraftValue, existingPlayers, playerName],
+        [setDraftValue, existingPlayers, playerName, getString],
     );
 
     const onEndEditing = React.useCallback(() => {
@@ -112,6 +114,7 @@ const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
         <View style={styles.editPlayerContainer}>
             <Text style={styles.validationText}>{validation}</Text>
             <TextInput
+                testID="playerNameEditInput"
                 style={[
                     styles.playerNameInput,
                     validation !== null ? styles.invalidPlayerNameInput : {},
@@ -148,13 +151,15 @@ const NonPlayingPlayerControls: React.FC<{playerName: string}> = ({
 
     return (
         <View style={styles.controls}>
-            <Pressable onPress={setAsPlaying}>
+            <Pressable
+                onPress={setAsPlaying}
+                testID={`other:${playerName}:setPlaying`}>
                 <AddIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={edit}>
+            <Pressable onPress={edit} testID={`other:${playerName}:edit`}>
                 <EditIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={remove}>
+            <Pressable onPress={remove} testID={`other:${playerName}:remove`}>
                 <DeleteIcon color={colors.darkGray} />
             </Pressable>
         </View>

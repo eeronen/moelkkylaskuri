@@ -98,16 +98,13 @@ const sortPlayers = (players: ScoreItem[], dropFromThreeMisses: boolean) =>
             } else {
                 return Sort.FirstBeforeSecond;
             }
-        } else if (player2.score === 50) {
+        }
+
+        if (player1.score > player2.score) {
+            return Sort.FirstBeforeSecond;
+        } else if (player1.score < player2.score) {
             return Sort.SecondBeforeFirst;
         } else {
-            // both unfinished, so let's look who is closer to 50
-            if (player1.score === player2.score) {
-                return Sort.Equal;
-            } else {
-                return player1.score > player2.score
-                    ? Sort.FirstBeforeSecond
-                    : Sort.SecondBeforeFirst;
-            }
+            return Sort.Equal;
         }
     });

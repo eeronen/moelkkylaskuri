@@ -1,4 +1,5 @@
 import {createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {settingsUtils} from "../../Views/SettingsUtils";
 import {playersActions} from "../Players";
 
 export const enum ApplicationView {
@@ -23,7 +24,14 @@ const applicationSlice = createSlice({
         },
         startGame: state => {
             state.previousViews.unshift(state.currentView);
-            state.currentView = ApplicationView.Playing;
+            if (
+                settingsUtils.getSettings().showStartGameMessage &&
+                state.currentView !== ApplicationView.StartMessage
+            ) {
+                state.currentView = ApplicationView.StartMessage;
+            } else {
+                state.currentView = ApplicationView.Playing;
+            }
         },
         goToPlayingView: state => {
             state.previousViews.unshift(state.currentView);

@@ -11,6 +11,7 @@ import {PlayView} from "../src/Views/Play";
 import {ResultsView} from "../src/Views/Results";
 import {SettingsView} from "../src/Views/Settings";
 import {useSettings} from "../src/Views/SettingsUtils";
+import {StartMessageView} from "../src/Views/StartMessage";
 import {useColors} from "../src/Views/Styles";
 import {store, StoreState} from "../src/store";
 import {ApplicationView} from "../src/store/Application";
@@ -70,6 +71,8 @@ export const Application: React.FC<{}> = () => {
         return <ResultsView />;
     } else if (currentView === ApplicationView.Settings) {
         return <SettingsView />;
+    } else if (currentView === ApplicationView.StartMessage) {
+        return <StartMessageView />;
     } else {
         return <Text>Unknown error</Text>;
     }

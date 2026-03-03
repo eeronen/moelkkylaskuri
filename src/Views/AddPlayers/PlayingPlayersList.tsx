@@ -93,7 +93,7 @@ const PlayingPlayerControls: React.FC<{playerName: string}> = ({
             <Pressable onPress={moveDown}>
                 <DownIcon color={colors.darkGray} />
             </Pressable>
-            <Pressable onPress={remove}>
+            <Pressable onPress={remove} testID={`playing:${playerName}:remove`}>
                 <DeleteIcon color={colors.darkGray} />
             </Pressable>
         </View>
