@@ -10,17 +10,17 @@ export const useFontSizes = () => {
     const settings = useSettings();
     if (settings.useLargerFontSize) {
         return {
-            small: 20,
-            default: 22,
-            large: 24,
-            extraLarge: 26,
+            small: 22,
+            default: 24,
+            large: 26,
+            extraLarge: 28,
         };
     } else {
         return {
             small: 16,
-            default: 20,
-            large: 22,
-            extraLarge: 24,
+            default: 18,
+            large: 20,
+            extraLarge: 22,
         };
     }
 };
