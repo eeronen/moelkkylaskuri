@@ -21,7 +21,8 @@
             "edgeToEdgeEnabled": true,
             "predictiveBackGestureEnabled": false,
             "package": "eeronen.molkkylaskuri",
-            "versionCode": 21
+            "versionCode": 21,
+            "version": "2026.3.1"
         },
         "web": {
             "output": "static",

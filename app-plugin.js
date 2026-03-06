@@ -45,11 +45,18 @@ function loadEnvFile(projectRoot) {
 }
 
 /**
- * Add signing credentials to gradle.properties
+ * Add signing credentials and build configuration to gradle.properties
  */
 function withSigningCredentials(config) {
     return withGradleProperties(config, config => {
         const envVars = loadEnvFile(config.modRequest.projectRoot);
+
+        // Limit native builds to ARM architectures only (x86/x86_64 are emulator-only)
+        config.modResults.push({
+            type: "property",
+            key: "reactNativeArchitectures",
+            value: "armeabi-v7a,arm64-v8a",
+        });
 
         // Add signing credentials to gradle.properties
         if (envVars.MOLKKYLASKURI_KEYSTORE_PASSWORD) {
