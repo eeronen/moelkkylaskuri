@@ -1,50 +1,93 @@
-# Welcome to your Expo app 👋
+# Molkkylaskuri
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A Mölkky scoring app built with React Native and Expo. Tracks scores, enforces game rules, and persists game history to a local database.
 
-## Get started
+## Features
 
-1. Install dependencies
+- **Score tracking** — tap buttons 1–12 or Miss to record throws
+- **Automatic rule enforcement** — reaching 50 wins, going over 50 resets to 25, three consecutive misses drops the player (configurable)
+- **Undo/redo** — up to 10 levels of undo history during a game
+- **Player management** — persistent player roster with add, remove, rename, and reorder
+- **Game resumption** — detects unfinished games on app start and offers to continue
+- **Results screen** — ranked results with final scores, averages, and miss counts
+- **Pre-game screen** — pin position diagram and quick settings before starting
+- **Localization** — Finnish and English with device locale auto-detection
+- **Dark/light theme** — follows system preference
+- **Large font option** — accessibility setting for larger text
+- **SQLite persistence** — all players, games, throws, and placements stored locally
 
-   ```bash
-   npm install
-   ```
+## Getting Started
 
-2. Start the app
+### Prerequisites
 
-   ```bash
-   npx expo start
-   ```
+- [Node.js](https://nodejs.org/)
+- [Expo CLI](https://docs.expo.dev/get-started/installation/)
+- Android Studio (for Android development) or Xcode (for iOS)
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Install dependencies
 
 ```bash
-npm run reset-project
+npm install
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+### Run the app
 
-## Learn more
+```bash
+# Start Expo dev server
+npm start
 
-To learn more about developing your project with Expo, look at the following resources:
+# Run on Android
+npm run android
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+# Run on iOS
+npm run ios
+```
 
-## Join the community
+### Run tests
 
-Join our community of developers creating universal apps.
+```bash
+npm test
+npm run test:watch
+npm run test:coverage
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project Structure
+
+```
+app/                    Expo Router entry points
+src/
+  Localization/         Finnish & English string dictionaries
+  store/                Redux store
+    Application/        View navigation state
+    Players/            Player roster & DB sync
+    Scores/             Game scoring logic, undo/redo, DB sync
+  Views/
+    AddPlayers/         Player selection screen
+    Play/               Active game (scoreboard + score buttons)
+    Results/            End-of-game rankings
+    Settings/           App settings & language selector
+    StartMessage/       Pre-game pin diagram & quick settings
+    Common/             Shared UI components (Header, Buttons, Icons)
+    Database/           SQLite operations & migrations
+```
+
+## Tech Stack
+
+- **React Native** with **Expo** (SDK 54, New Architecture)
+- **Redux Toolkit** for state management
+- **expo-sqlite** for local database
+- **expo-localization** for language detection
+- **react-native-svg** for pin position diagrams
+- **Jest** for testing
+
+## Building for Release
+
+```bash
+# Android APK
+npm run build:apk
+
+# Android App Bundle
+npm run build:aab
+```
+
+See [ANDROID_SIGNING.md](ANDROID_SIGNING.md) for release signing setup.
