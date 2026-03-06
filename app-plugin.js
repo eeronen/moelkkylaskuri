@@ -91,6 +91,12 @@ function withAndroidSigning(config) {
                 "storeFile file('../../molkkylaskuri-keystore.jks')",
             )
         ) {
+            // If config exists, make sure release buildType uses it
+            buildGradle = buildGradle.replace(
+                /(release\s*\{[^}]*signingConfig\s+signingConfigs\.)debug/,
+                "$1release",
+            );
+            config.modResults.contents = buildGradle;
             return config;
         }
 
@@ -109,6 +115,12 @@ function withAndroidSigning(config) {
         }`,
             );
         }
+
+        // Change the release buildType to use release signing config instead of debug
+        buildGradle = buildGradle.replace(
+            /(release\s*\{[^}]*signingConfig\s+signingConfigs\.)debug/,
+            "$1release",
+        );
 
         config.modResults.contents = buildGradle;
         return config;
