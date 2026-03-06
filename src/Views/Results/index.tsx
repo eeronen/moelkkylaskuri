@@ -127,6 +127,7 @@ const useStyles = () => {
         footer: {
             padding: 5,
             flexDirection: "row",
+            gap: 10,
             justifyContent: "space-evenly",
         },
     });

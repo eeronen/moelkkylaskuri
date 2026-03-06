@@ -1,17 +1,124 @@
 /**
- * Expo Config Plugin to set custom display name with special characters
+ * Expo Config Plugin for Mölkkylaskuri
  *
- * The "name" field in app.json can't contain special characters like Ö
- * because it's used for the internal Gradle project name in settings.gradle.
+ * 1. Sets custom display name with special characters (Ö)
+ * 2. Configures Android signing for release builds
+ * 3. Loads signing credentials from .env.local automatically
  *
- * This plugin modifies the Android strings.xml after prebuild to set the
- * user-facing display name that appears on users' phones to "Mölkkylaskuri"
- * with the proper Ö character.
+ * Required in .env.local:
+ * - MOLKKYLASKURI_KEYSTORE_PASSWORD
+ * - MOLKKYLASKURI_KEY_ALIAS
+ * - MOLKKYLASKURI_KEY_PASSWORD
  */
 
-const {withStringsXml} = require("@expo/config-plugins");
+const {
+    withStringsXml,
+    withAppBuildGradle,
+    withGradleProperties,
+} = require("@expo/config-plugins");
+const fs = require("fs");
+const path = require("path");
 
-module.exports = function withMolkkyDisplayName(config) {
+/**
+ * Load environment variables from .env.local
+ */
+function loadEnvFile(projectRoot) {
+    const envPath = path.join(projectRoot, ".env.local");
+    const envVars = {};
+
+    if (fs.existsSync(envPath)) {
+        const content = fs.readFileSync(envPath, "utf8");
+        content.split("\n").forEach(line => {
+            const match = line.match(/^\s*([^#][^=]*?)\s*=\s*(.+?)\s*$/);
+            if (match) {
+                envVars[match[1]] = match[2];
+            }
+        });
+        console.log("✓ Loaded signing credentials from .env.local");
+    } else {
+        console.warn(
+            "⚠ Warning: .env.local not found. Copy .env.local.example and fill in your credentials.",
+        );
+    }
+
+    return envVars;
+}
+
+/**
+ * Add signing credentials to gradle.properties
+ */
+function withSigningCredentials(config) {
+    return withGradleProperties(config, config => {
+        const envVars = loadEnvFile(config.modRequest.projectRoot);
+
+        // Add signing credentials to gradle.properties
+        if (envVars.MOLKKYLASKURI_KEYSTORE_PASSWORD) {
+            config.modResults.push({
+                type: "property",
+                key: "MOLKKYLASKURI_KEYSTORE_PASSWORD",
+                value: envVars.MOLKKYLASKURI_KEYSTORE_PASSWORD,
+            });
+        }
+        if (envVars.MOLKKYLASKURI_KEY_ALIAS) {
+            config.modResults.push({
+                type: "property",
+                key: "MOLKKYLASKURI_KEY_ALIAS",
+                value: envVars.MOLKKYLASKURI_KEY_ALIAS,
+            });
+        }
+        if (envVars.MOLKKYLASKURI_KEY_PASSWORD) {
+            config.modResults.push({
+                type: "property",
+                key: "MOLKKYLASKURI_KEY_PASSWORD",
+                value: envVars.MOLKKYLASKURI_KEY_PASSWORD,
+            });
+        }
+
+        return config;
+    });
+}
+
+/**
+ * Add release signing configuration to app/build.gradle
+ */
+function withAndroidSigning(config) {
+    return withAppBuildGradle(config, config => {
+        let buildGradle = config.modResults.contents;
+
+        // Check if signing config already exists
+        if (
+            buildGradle.includes(
+                "storeFile file('../../molkkylaskuri-keystore.jks')",
+            )
+        ) {
+            return config;
+        }
+
+        // Find the signingConfigs block and add release configuration
+        const signingConfigsPattern =
+            /(signingConfigs\s*\{[^}]*debug\s*\{[^}]*\})/;
+        if (signingConfigsPattern.test(buildGradle)) {
+            buildGradle = buildGradle.replace(
+                signingConfigsPattern,
+                `$1
+        release {
+            storeFile file('../../molkkylaskuri-keystore.jks')
+            storePassword MOLKKYLASKURI_KEYSTORE_PASSWORD
+            keyAlias MOLKKYLASKURI_KEY_ALIAS
+            keyPassword MOLKKYLASKURI_KEY_PASSWORD
+        }`,
+            );
+        }
+
+        config.modResults.contents = buildGradle;
+        return config;
+    });
+}
+
+/**
+ * Set custom display name with Ö character
+ */
+function withMolkkyDisplayName(config) {
     return withStringsXml(config, config => {
         // Find the app_name string resource in the Android strings.xml
         const strings = config.modResults.resources.string;
@@ -24,4 +131,11 @@ module.exports = function withMolkkyDisplayName(config) {
 
         return config;
     });
+}
+
+module.exports = function molkkyPlugin(config) {
+    config = withMolkkyDisplayName(config);
+    config = withSigningCredentials(config);
+    config = withAndroidSigning(config);
+    return config;
 };

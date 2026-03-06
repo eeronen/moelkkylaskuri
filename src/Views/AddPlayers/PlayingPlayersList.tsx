@@ -52,7 +52,9 @@ const PlayingPlayer: React.FC<{playerName: string}> = ({playerName}) => {
 
     return (
         <View style={styles.container}>
-            <TouchableOpacity onPress={remove}>
+            <TouchableOpacity
+                onPress={remove}
+                style={styles.playerNameContainer}>
                 <Text numberOfLines={1} style={styles.playerName}>
                     {playerName}
                 </Text>
@@ -108,11 +110,15 @@ const useStyles = () => {
             flexDirection: "row",
             justifyContent: "space-between",
             padding: 10,
+            overflow: "hidden",
+        },
+        playerNameContainer: {
+            flexShrink: 1,
+            flexGrow: 0,
         },
         playerName: {
             fontSize: fontSize.default,
             color: colors.black,
-            flexShrink: 1,
         },
         noPlayers: {
             fontSize: fontSize.default,

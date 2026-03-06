@@ -99,6 +99,7 @@ const ScoreIndicator: React.FC<{playerName: string}> = ({playerName}) => {
 
     return (
         <Text
+            numberOfLines={1}
             style={StyleSheet.compose(
                 styles.score,
                 hasFinished && styles.finishedPlayerText,

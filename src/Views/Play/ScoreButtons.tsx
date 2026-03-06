@@ -52,7 +52,7 @@ const ScoreButton: React.FC<{number: number}> = ({number}) => {
     }, [dispatch, number]);
     return (
         <Pressable style={styles.button} onPress={addThrow}>
-            <Text style={styles.buttonText}>
+            <Text numberOfLines={1} style={styles.buttonText}>
                 {number !== 0 ? number : getString("miss")}
             </Text>
         </Pressable>
@@ -72,7 +72,9 @@ const UndoButton: React.FC<{}> = () => {
         <Pressable
             style={[styles.button, canUndo ? {} : {opacity: 0}]}
             onPress={undo}>
-            <Text style={styles.buttonText}>↶</Text>
+            <Text numberOfLines={1} style={styles.buttonText}>
+                ↶
+            </Text>
         </Pressable>
     );
 };
@@ -90,7 +92,9 @@ const RedoButton: React.FC<{}> = () => {
         <Pressable
             style={[styles.button, canRedo ? {} : {opacity: 0}]}
             onPress={redo}>
-            <Text style={styles.buttonText}>↷</Text>
+            <Text numberOfLines={1} style={styles.buttonText}>
+                ↷
+            </Text>
         </Pressable>
     );
 };

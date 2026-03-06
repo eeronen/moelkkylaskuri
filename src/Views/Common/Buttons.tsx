@@ -34,6 +34,7 @@ const useStyles = () => {
             backgroundColor: colors.lightGreen,
             justifyContent: "center",
             alignItems: "center",
+            flexShrink: 1,
         },
         disabledContainer: {
             backgroundColor: colors.lightGray,
