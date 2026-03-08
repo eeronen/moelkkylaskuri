@@ -1,9 +1,10 @@
 import React from "react";
-import {StyleSheet, Text, TextInput, View} from "react-native";
+import {Pressable, StyleSheet, Text, TextInput, View} from "react-native";
 import {useSelector} from "react-redux";
 import {useGetString} from "../../Localization/StringContext";
 import {StoreState, useAppDispatch} from "../../store";
 import {playersActions} from "../../store/Players";
+import {CheckmarkIcon} from "../Common/Icons";
 import {useColors, useFontSizes} from "../Styles";
 
 export const NewPlayerInput: React.FC<{}> = () => {
@@ -41,19 +42,28 @@ export const NewPlayerInput: React.FC<{}> = () => {
     return (
         <View>
             <Text style={styles.validationText}>{validation}</Text>
-            <TextInput
-                style={[
-                    styles.playerNameInput,
-                    validation !== null ? styles.invalidPlayerNameInput : {},
-                ]}
-                value={draftValue}
-                onChangeText={onChangeText}
-                placeholder={getString("newPlayerPlaceholder")}
-                placeholderTextColor={colors.gray}
-                onSubmitEditing={onSubmit}
-                blurOnSubmit={false}
-                clearButtonMode="while-editing"
-            />
+            <View style={styles.inputRow}>
+                <TextInput
+                    style={[
+                        styles.playerNameInput,
+                        validation !== null
+                            ? styles.invalidPlayerNameInput
+                            : {},
+                    ]}
+                    value={draftValue}
+                    onChangeText={onChangeText}
+                    placeholder={getString("newPlayerPlaceholder")}
+                    placeholderTextColor={colors.gray}
+                    onSubmitEditing={onSubmit}
+                    submitBehavior={"blurAndSubmit"}
+                    clearButtonMode="while-editing"
+                />
+                {draftValue !== "" && (
+                    <Pressable onPress={onSubmit}>
+                        <CheckmarkIcon color={colors.darkGray} />
+                    </Pressable>
+                )}
+            </View>
         </View>
     );
 };
@@ -68,10 +78,14 @@ const useStyles = () => {
             marginLeft: 10,
             height: 16,
         },
+        inputRow: {
+            flexDirection: "row",
+            alignItems: "center",
+            marginRight: 10,
+        },
         playerNameInput: {
             flex: 1,
             marginLeft: 10,
-            marginRight: 10,
             borderBottomWidth: 1,
             borderBottomColor: colors.lightGray,
             fontSize: fontSize.default,

@@ -7,15 +7,15 @@ import {
     TouchableOpacity,
     View,
 } from "react-native";
-import {useSelector} from "react-redux";
-import {useGetString} from "../../Localization/StringContext";
-import {StoreState, useAppDispatch} from "../../store";
-import {applicationActions} from "../../store/Application";
-import {playersActions} from "../../store/Players";
-import {scoreActions} from "../../store/Scores";
-import {AddIcon, DeleteIcon, EditIcon} from "../Common/Icons";
-import {useColors, useFontSizes} from "../Styles";
-import {NewPlayerInput} from "./NewPlayerInput";
+import { useSelector } from "react-redux";
+import { useGetString } from "../../Localization/StringContext";
+import { StoreState, useAppDispatch } from "../../store";
+import { applicationActions } from "../../store/Application";
+import { playersActions } from "../../store/Players";
+import { scoreActions } from "../../store/Scores";
+import { AddIcon, CheckmarkIcon, DeleteIcon, EditIcon } from "../Common/Icons";
+import { useColors, useFontSizes } from "../Styles";
+import { NewPlayerInput } from "./NewPlayerInput";
 
 export const NonPlayingPlayerList: React.FC<{}> = () => {
     const styles = useStyles();
@@ -65,7 +65,9 @@ const PlayerRow: React.FC<{playerName: string}> = ({playerName}) => {
 
     return (
         <>
-            <TouchableOpacity onPress={setAsPlaying}>
+            <TouchableOpacity
+                onPress={setAsPlaying}
+                style={styles.playerNameContainer}>
                 <Text numberOfLines={1} style={styles.playerName}>
                     {playerName}
                 </Text>
@@ -79,6 +81,7 @@ const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
     const dispatch = useAppDispatch();
     const getString = useGetString();
     const styles = useStyles();
+    const colors = useColors();
     const existingPlayers = useSelector((state: StoreState) =>
         state.players.map(player => player.name),
     );
@@ -113,19 +116,28 @@ const EditPlayerInput: React.FC<{playerName: string}> = ({playerName}) => {
     return (
         <View style={styles.editPlayerContainer}>
             <Text style={styles.validationText}>{validation}</Text>
-            <TextInput
-                testID="playerNameEditInput"
-                style={[
-                    styles.playerNameInput,
-                    validation !== null ? styles.invalidPlayerNameInput : {},
-                ]}
-                value={draftValue}
-                onChangeText={onChangeText}
-                selectTextOnFocus={true}
-                autoFocus={true}
-                maxLength={20}
-                onEndEditing={onEndEditing}
-            />
+            <View style={styles.inputRow}>
+                <TextInput
+                    testID="playerNameEditInput"
+                    style={[
+                        styles.playerNameInput,
+                        validation !== null
+                            ? styles.invalidPlayerNameInput
+                            : {},
+                    ]}
+                    value={draftValue}
+                    onChangeText={onChangeText}
+                    selectTextOnFocus={true}
+                    submitBehavior={"blurAndSubmit"}
+                    autoFocus={true}
+                    onEndEditing={onEndEditing}
+                />
+                <Pressable
+                    onPress={onEndEditing}
+                    testID="playerNameEditConfirm">
+                    <CheckmarkIcon color={colors.darkGray} />
+                </Pressable>
+            </View>
         </View>
     );
 };
@@ -175,10 +187,13 @@ const useStyles = () => {
             justifyContent: "space-between",
             padding: 10,
         },
+        playerNameContainer: {
+            flexShrink: 1,
+            flexGrow: 0,
+        },
         playerName: {
             fontSize: fontSize.default,
             color: colors.black,
-            flexShrink: 1,
         },
         controls: {
             flexDirection: "row",
@@ -192,7 +207,14 @@ const useStyles = () => {
         editPlayerContainer: {
             flexGrow: 1,
         },
+        inputRow: {
+            flexDirection: "row",
+            alignItems: "center",
+            gap: 10,
+            overflow: "hidden",
+        },
         playerNameInput: {
+            flex: 1,
             fontSize: fontSize.default,
             color: colors.black,
             borderBottomWidth: 1,

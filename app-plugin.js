@@ -135,6 +135,33 @@ function withAndroidSigning(config) {
 }
 
 /**
+ * Configure debug build type: different app name + applicationIdSuffix so
+ * both debug and release can be installed on the same device simultaneously.
+ */
+function withDebugBuildConfig(config) {
+    return withAppBuildGradle(config, config => {
+        let buildGradle = config.modResults.contents;
+
+        if (buildGradle.includes('applicationIdSuffix ".debug"')) {
+            return config;
+        }
+
+        // Inject applicationIdSuffix and a debug app name into the debug buildType block.
+        // The Expo-generated block looks like:
+        //   debug {
+        //       signingConfig signingConfigs.debug
+        //   }
+        buildGradle = buildGradle.replace(
+            /(buildTypes\s*\{[^}]*debug\s*\{\s*)(signingConfig signingConfigs\.debug)/,
+            `$1$2\n            applicationIdSuffix ".debug"\n            resValue "string", "app_name", "Mölkkylaskuri (dev)"`,
+        );
+
+        config.modResults.contents = buildGradle;
+        return config;
+    });
+}
+
+/**
  * Set custom display name with Ö character
  */
 function withMolkkyDisplayName(config) {
@@ -154,6 +181,7 @@ function withMolkkyDisplayName(config) {
 
 module.exports = function molkkyPlugin(config) {
     config = withMolkkyDisplayName(config);
+    config = withDebugBuildConfig(config);
     config = withSigningCredentials(config);
     config = withAndroidSigning(config);
     return config;

@@ -117,6 +117,24 @@ export const PlaceholderIcon: React.FC<{color?: string; size?: number}> = ({
     );
 };
 
+export const CheckmarkIcon: React.FC<{color?: string; size?: number}> = ({
+    color = defaultIconColor,
+    size = defaultIconSize,
+}) => {
+    return (
+        <Svg viewBox="0 0 100 100" width={size} height={size}>
+            <Path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                fill="transparent"
+                stroke={color}
+                strokeWidth="10"
+                d="M10,50 L40,80 L90,20"
+            />
+        </Svg>
+    );
+};
+
 export const LanguageIcon: React.FC<{color?: string; size?: number}> = ({
     color = defaultIconColor,
     size = defaultIconSize,
