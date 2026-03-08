@@ -16,7 +16,7 @@ export const reconstructGameState = (
         return null;
     }
 
-    const {dropFromThreeMisses} = settingsUtils.getSettings();
+    const {dropFromThreeMisses, dropTo25} = settingsUtils.getSettings();
 
     // Get unique players in order of first appearance
     const playerNames: string[] = [];
@@ -56,7 +56,11 @@ export const reconstructGameState = (
         }
 
         if (player.score > 50) {
-            player.score = 25;
+            if (dropTo25) {
+                player.score = 25;
+            } else {
+                player.score -= throwData.points;
+            }
         } else if (
             (dropFromThreeMisses && player.misses === 3) ||
             player.score === 50

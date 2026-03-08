@@ -1,4 +1,5 @@
 import {createSlice, PayloadAction} from "@reduxjs/toolkit";
+import {settingsUtils} from "../../Views/SettingsUtils";
 import {applicationActions} from "../Application";
 import {playersActions} from "../Players";
 
@@ -96,12 +97,17 @@ const scoresSlice = createSlice({
                 currentThrowingPlayer.misses = 0;
             }
 
-            // Check for over 50 (go back to 25)
+            // Check for over 50
             if (currentThrowingPlayer.score > 50) {
-                currentThrowingPlayer.score = 25;
+                if (settingsUtils.getSettings().dropTo25) {
+                    currentThrowingPlayer.score = 25;
+                } else {
+                    currentThrowingPlayer.score -= action.payload;
+                }
             } else if (
-                currentThrowingPlayer.misses === 3 || // 3 misses (will be configurable)
-                currentThrowingPlayer.score === 50 // Exactly 50
+                (settingsUtils.getSettings().dropFromThreeMisses &&
+                    currentThrowingPlayer.misses === 3) ||
+                currentThrowingPlayer.score === 50
             ) {
                 currentThrowingPlayer.finishedOn = state.present.roundNumber;
             }

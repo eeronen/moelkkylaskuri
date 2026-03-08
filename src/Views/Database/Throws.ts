@@ -8,10 +8,6 @@ import {
 
 const throwIds: number[] = [];
 
-export const getThrowsForGame = async (gameId: number) => {
-    console.log("missing implementation");
-};
-
 export const addThrow = async (
     playerName: string,
     activeGameId: number,
