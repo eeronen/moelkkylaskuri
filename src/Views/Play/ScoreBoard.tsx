@@ -99,7 +99,6 @@ const ScoreIndicator: React.FC<{playerName: string}> = ({playerName}) => {
 
     return (
         <Text
-            numberOfLines={1}
             style={StyleSheet.compose(
                 styles.score,
                 hasFinished && styles.finishedPlayerText,
@@ -143,7 +142,7 @@ const useStyles = () => {
             textAlign: "right",
             fontSize: fontSize.extraLarge,
             color: colors.black,
-            width: 30,
+            minWidth: 50,
             flexShrink: 0,
         },
         throwingPlayer: {
