@@ -1,14 +1,15 @@
 import React from "react";
-import {ScrollView, StyleSheet, Text, View} from "react-native";
-import {useSelector} from "react-redux";
-import {useGetString} from "../../Localization/StringContext";
-import {StoreState, useAppDispatch} from "../../store";
-import {applicationActions} from "../../store/Application";
-import {Button} from "../Common/Buttons";
-import {Header} from "../Common/Header";
-import {useSettings} from "../SettingsUtils";
-import {useColors, useFontSizes} from "../Styles";
-import {getRankedPlayers} from "./utils";
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
+import { useSelector } from "react-redux";
+import { useGetString } from "../../Localization/StringContext";
+import { StoreState, useAppDispatch } from "../../store";
+import { applicationActions } from "../../store/Application";
+import { Button } from "../Common/Buttons";
+import { Header } from "../Common/Header";
+import { useSettings } from "../SettingsUtils";
+import { useColors, useFontSizes } from "../Styles";
+import { PlayerResultModal, SelectedPlayer } from "./PlayerResultModal";
+import { getRankedPlayers } from "./utils";
 
 export const ResultsView: React.FC<{}> = () => {
     const getString = useGetString();
@@ -21,18 +22,27 @@ export const ResultsView: React.FC<{}> = () => {
         ),
     );
 
+    const [selectedPlayer, setSelectedPlayer] =
+        React.useState<SelectedPlayer | null>(null);
+
     return (
         <View style={styles.container}>
             <Header title={getString("resultsHeader")} buttons={[]} />
             <ScrollView contentContainerStyle={styles.scoreBoardContainer}>
                 {players.map(player => (
-                    <View style={styles.scoreContainer} key={player.playerName}>
+                    <Pressable
+                        key={player.playerName}
+                        style={styles.scoreContainer}
+                        onPress={() => setSelectedPlayer(player)}>
                         <View style={styles.placeAndNameContainer}>
                             <Text style={styles.place}>{player.place}</Text>
                             <View>
                                 <Text
                                     numberOfLines={1}
-                                    style={styles.playerName}>
+                                    style={[
+                                        styles.playerName,
+                                        styles.playerNameLink,
+                                    ]}>
                                     {player.playerName}
                                 </Text>
                                 <View style={styles.KPIContainer}>
@@ -46,10 +56,16 @@ export const ResultsView: React.FC<{}> = () => {
                             </View>
                         </View>
                         <Text style={styles.scoreNumber}>{player.score}</Text>
-                    </View>
+                    </Pressable>
                 ))}
             </ScrollView>
             <Footer />
+            {selectedPlayer !== null && (
+                <PlayerResultModal
+                    player={selectedPlayer}
+                    onClose={() => setSelectedPlayer(null)}
+                />
+            )}
         </View>
     );
 };
@@ -123,6 +139,10 @@ const useStyles = () => {
             fontSize: fontSize.large,
             color: colors.black,
             flexShrink: 1,
+        },
+        playerNameLink: {
+            color: colors.darkGreen,
+            textDecorationLine: "underline",
         },
         footer: {
             padding: 5,

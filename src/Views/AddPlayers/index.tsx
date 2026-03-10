@@ -1,16 +1,16 @@
-import React, { useEffect, useState } from "react";
-import { Pressable, StyleSheet, Text, View } from "react-native";
-import { useSelector } from "react-redux";
-import { useGetString } from "../../Localization/StringContext";
-import { StoreState, useAppDispatch } from "../../store";
-import { applicationActions } from "../../store/Application";
-import { scoreActions } from "../../store/Scores";
-import { Button } from "../Common/Buttons";
-import { Header } from "../Common/Header";
-import { endActiveGames, getUnfinishedGame } from "../Database/Games";
-import { reconstructGameState } from "../Database/utils/ResumeGame";
-import { useColors, useFontSizes } from "../Styles";
-import { PlayerList } from "./PlayerList";
+import React, {useEffect, useState} from "react";
+import {Pressable, StyleSheet, Text, View} from "react-native";
+import {useSelector} from "react-redux";
+import {useGetString} from "../../Localization/StringContext";
+import {StoreState, useAppDispatch} from "../../store";
+import {applicationActions} from "../../store/Application";
+import {scoreActions} from "../../store/Scores";
+import {Button} from "../Common/Buttons";
+import {Header} from "../Common/Header";
+import {endActiveGames, getUnfinishedGame} from "../Database/Games";
+import {reconstructGameState} from "../Database/utils/ResumeGame";
+import {useColors, useFontSizes} from "../Styles";
+import {PlayerList} from "./PlayerList";
 
 export const AddPlayersView: React.FC<{}> = () => {
     const getString = useGetString();
@@ -79,11 +79,20 @@ export const AddPlayersView: React.FC<{}> = () => {
         [dispatch],
     );
 
+    const openStatistics = React.useCallback(
+        () => dispatch(applicationActions.openStatistics()),
+        [dispatch],
+    );
+
     return (
         <View style={styles.viewContainer}>
             <Header
                 title={getString("playerSelectionTitle")}
                 buttons={[
+                    {
+                        text: getString("statistics"),
+                        onPress: openStatistics,
+                    },
                     {
                         text: getString("openSettings"),
                         onPress: openSettings,
@@ -162,7 +171,7 @@ const UnfinishedGameNotification: React.FC<{
                     style={notificationStyles.button}
                     onPress={onStartNew}>
                     <Text style={notificationStyles.buttonText}>
-                        {getString("dismiss")}
+                        {getString("close")}
                     </Text>
                 </Pressable>
                 <Pressable

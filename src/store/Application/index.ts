@@ -8,6 +8,7 @@ export const enum ApplicationView {
     EndResults,
     Settings,
     StartMessage,
+    Statistics,
 }
 
 const applicationSlice = createSlice({
@@ -40,6 +41,10 @@ const applicationSlice = createSlice({
         openSettings: state => {
             state.previousViews.unshift(state.currentView);
             state.currentView = ApplicationView.Settings;
+        },
+        openStatistics: state => {
+            state.previousViews.unshift(state.currentView);
+            state.currentView = ApplicationView.Statistics;
         },
         endGame: state => {
             state.previousViews.unshift(state.currentView);
