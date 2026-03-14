@@ -99,6 +99,7 @@ const ScoreIndicator: React.FC<{playerName: string}> = ({playerName}) => {
 
     return (
         <Text
+            testID={`scoreboard:${playerName}:score`}
             style={StyleSheet.compose(
                 styles.score,
                 hasFinished && styles.finishedPlayerText,

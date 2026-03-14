@@ -146,7 +146,40 @@ function withDebugBuildConfig(config) {
         //   }
         buildGradle = buildGradle.replace(
             /(buildTypes\s*\{[^}]*debug\s*\{\s*)(signingConfig signingConfigs\.debug)/,
-            `$1$2\n            applicationIdSuffix ".debug"\n            resValue "string", "app_name", "Mölkkylaskuri (dev)"`,
+            `$1$2\n            applicationIdSuffix ".debug"\n            resValue "string", "app_name", "(dev) Mölkkylaskuri"`,
+        );
+
+        config.modResults.contents = buildGradle;
+        return config;
+    });
+}
+
+/**
+ * Add releaseTest build type: like release but with a different app ID so
+ * the test build can be installed alongside the real release app.
+ */
+function withReleaseTestBuildConfig(config) {
+    return withAppBuildGradle(config, config => {
+        let buildGradle = config.modResults.contents;
+
+        if (buildGradle.includes('applicationIdSuffix ".test"')) {
+            return config;
+        }
+
+        // Insert after the closing } of the release buildType block.
+        // The release block always ends with the crunchPngs line.
+        buildGradle = buildGradle.replace(
+            /(crunchPngs enablePngCrunchInRelease\.toBoolean\(\)\s*\})/,
+            `$1
+        releaseTest {
+            initWith(buildTypes.release)
+            signingConfig signingConfigs.debug
+            applicationIdSuffix ".test"
+            resValue "string", "app_name", "(test) Mölkkylaskuri"
+            minifyEnabled false
+            shrinkResources false
+            matchingFallbacks = ['release']
+        }`,
         );
 
         config.modResults.contents = buildGradle;
@@ -175,6 +208,7 @@ function withMolkkyDisplayName(config) {
 module.exports = function molkkyPlugin(config) {
     config = withMolkkyDisplayName(config);
     config = withDebugBuildConfig(config);
+    config = withReleaseTestBuildConfig(config);
     config = withSigningCredentials(config);
     config = withAndroidSigning(config);
     return config;

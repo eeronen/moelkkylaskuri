@@ -44,6 +44,7 @@ export const NewPlayerInput: React.FC<{}> = () => {
             <Text style={styles.validationText}>{validation}</Text>
             <View style={styles.inputRow}>
                 <TextInput
+                    testID="new-player-input"
                     style={[
                         styles.playerNameInput,
                         validation !== null
@@ -55,7 +56,7 @@ export const NewPlayerInput: React.FC<{}> = () => {
                     placeholder={getString("newPlayerPlaceholder")}
                     placeholderTextColor={colors.gray}
                     onSubmitEditing={onSubmit}
-                    submitBehavior={"blurAndSubmit"}
+                    submitBehavior={validation !== null ? "submit" : "blurAndSubmit"}
                     clearButtonMode="while-editing"
                 />
                 {draftValue !== "" && (

@@ -7,7 +7,8 @@ export const SettingToggle: React.FC<{
     explanation?: string;
     onToggle: () => void;
     value: boolean;
-}> = ({name, onToggle, value, explanation}) => {
+    testID?: string;
+}> = ({name, onToggle, value, explanation, testID}) => {
     const styles = useStyles();
     const colors = useColors();
     return (
@@ -22,6 +23,7 @@ export const SettingToggle: React.FC<{
                 style={styles.switch}
                 onValueChange={onToggle}
                 value={value}
+                testID={testID}
                 thumbColor={value ? colors.green : colors.gray}
                 trackColor={{true: colors.lightGreen, false: colors.lightGray}}
             />

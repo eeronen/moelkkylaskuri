@@ -30,6 +30,14 @@ jest.mock("expo-haptics", () => ({
     },
 }));
 
+// Mock expo-sqlite/kv-store (used by SettingsUtils singleton)
+jest.mock("expo-sqlite/kv-store", () => ({
+    SQLiteStorage: jest.fn().mockImplementation(() => ({
+        getItemAsync: jest.fn().mockResolvedValue(null),
+        setItemAsync: jest.fn().mockResolvedValue(undefined),
+    })),
+}));
+
 // Mock expo-sqlite
 jest.mock("expo-sqlite", () => ({
     openDatabaseAsync: jest.fn(),

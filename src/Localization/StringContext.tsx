@@ -7,22 +7,25 @@ const StringContext = React.createContext<(key: StringKey) => string>(
     () => "Internal error",
 );
 
+const getStringsForLanguage = (language: "default" | "en" | "fi") => {
+    if (language === "default") {
+        const localeCode = getLocales()[0]?.languageCode || "en";
+        return TEXTS[localeCode] || defaultTexts;
+    }
+    return TEXTS[language] || defaultTexts;
+};
+
 export const StringsProvider: React.FC<React.PropsWithChildren> = ({
     children,
 }) => {
     const {language} = useSettings();
 
-    const [strings, setStrings] = React.useState(defaultTexts);
+    const [strings, setStrings] = React.useState(() =>
+        getStringsForLanguage(language),
+    );
 
     React.useEffect(() => {
-        // If language is set to "default", use device locale
-        if (language === "default") {
-            const deviceLocale = getLocales()[0];
-            const localeCode = deviceLocale?.languageCode || "en";
-            setStrings(TEXTS[localeCode] || defaultTexts);
-        } else {
-            setStrings(TEXTS[language] || defaultTexts);
-        }
+        setStrings(getStringsForLanguage(language));
     }, [language]);
 
     const getString = React.useCallback(

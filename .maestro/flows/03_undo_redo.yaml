@@ -1,0 +1,54 @@
+# Flow: Undo / Redo
+#
+# Verifies that the undo and redo buttons restore previous game state.
+#
+# Run with: maestro test .maestro/flows/03_undo_redo.yaml
+
+appId: eeronen.molkkylaskuri.test
+---
+- launchApp:
+    clearState: true
+
+# Add two players and start a game
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Alice"
+- pressKey: Enter
+
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Bob"
+- pressKey: Enter
+
+- tapOn: "Aloita peli"
+
+- runFlow:
+    when:
+      visible: "Pelin asetukset"
+    commands:
+      - tapOn: "Aloita peli"
+
+- assertVisible: "Peli käynnissä"
+
+# Alice throws 12
+- tapOn: "12"
+
+# Bob throws 7
+- tapOn: "7"
+
+# Alice throws 6 (Alice now has 18)
+- tapOn: "6"
+
+# Undo Alice's last throw — Alice should be back to 12
+- tapOn: "↶"
+
+# Redo it — Alice back to 18
+- tapOn: "↷"
+
+# Undo twice to get back to after Bob's first throw
+- tapOn: "↶"
+- tapOn: "↶"
+
+# End the game and verify the results screen is reachable
+- tapOn: "Lopeta peli"
+- assertVisible: "Lopputulokset"

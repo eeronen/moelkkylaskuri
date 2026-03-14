@@ -1,0 +1,147 @@
+# Flow: Full happy-path game
+#
+# Two players are added, a game is played, and Alice wins by reaching exactly 50.
+# The results screen is verified and the user returns to start.
+#
+# Prerequisites: app is installed, device is unlocked.
+# Run with: maestro test .maestro/flows/01_full_game.yaml
+
+appId: eeronen.molkkylaskuri.test
+---
+# Launch with a clean slate
+- launchApp:
+    clearState: true
+
+# --- Player selection ---
+- assertVisible: "Valitse pelaajat"
+
+# Add Alice
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Alice"
+- pressKey: Enter
+
+- assertVisible: "Alice"
+
+# Add Bob
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Bob"
+- pressKey: Enter
+
+- assertVisible: "Bob"
+
+# Start the game — this always shows the start message screen first
+- tapOn: "Aloita peli"
+
+# --- Start message screen (pre-game quick settings) ---
+- assertVisible: "Pelin asetukset"
+- assertVisible: "Järjestele mölkyt aloituskuvioon"
+
+# Verify the quick-settings toggles are present
+- assertVisible: "Kolmesta hudista tippuu"
+- assertVisible: "Näytä ohjeet ja pika-asetukset ennen peliä"
+
+# Leave settings at their defaults and start the game
+- tapOn: "Aloita peli"
+
+# --- Play view ---
+- assertVisible: "Peli käynnissä"
+
+# Throw pins to build up Alice's score to 50 in 5 rounds
+# Turn order: Alice, Bob, Alice, Bob, …
+# Alice throws 10 each round × 5 = 50
+- tapOn:
+    id: "score-button-10"  # Alice's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "10"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "0"
+
+- tapOn:
+    id: "score-button-5"   # Bob's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "10"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "5"
+
+- tapOn:
+    id: "score-button-10"  # Alice's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "20"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "5"
+
+- tapOn:
+    id: "score-button-5"   # Bob's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "20"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "10"
+
+- tapOn:
+    id: "score-button-10"  # Alice's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "30"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "10"
+
+- tapOn:
+    id: "score-button-5"   # Bob's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "30"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "15"
+
+- tapOn:
+    id: "score-button-10"  # Alice's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "40"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "15"
+
+- tapOn:
+    id: "score-button-5"   # Bob's turn
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "40"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "20"
+
+- tapOn:
+    id: "score-button-10"  # Alice's turn → Alice reaches 50 and finishes!
+- assertVisible:
+    id: "scoreboard:Alice:score"
+    text: "50"
+- assertVisible:
+    id: "scoreboard:Bob:score"
+    text: "20"
+
+# End the game manually (Bob is still playing)
+- tapOn: "Lopeta peli"
+
+# --- Results ---
+- assertVisible: "Lopputulokset"
+- assertVisible: "Alice"
+- assertVisible: "Bob"
+# Alice finished first so she should be ranked 1
+- assertVisible: "1"
+
+# Return to player selection
+- tapOn: "Lopeta peli"
+- assertVisible: "Valitse pelaajat"

@@ -5,6 +5,7 @@ import {useColors, useFontSizes} from "../Styles";
 export interface HeaderButtonProps {
     onPress: () => void;
     text: string;
+    testID?: string;
 }
 
 export const Header: React.FC<{
@@ -20,7 +21,8 @@ export const Header: React.FC<{
                     <Pressable
                         key={button.text}
                         style={styles.button}
-                        onPress={button.onPress}>
+                        onPress={button.onPress}
+                        testID={button.testID}>
                         <Text style={styles.buttonText}>{button.text}</Text>
                     </Pressable>
                 ))}

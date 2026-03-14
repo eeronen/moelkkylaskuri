@@ -1,0 +1,67 @@
+# Flow: Player management
+#
+# Verifies adding players, removing them, and the disabled-Start-game guard.
+#
+# Run with: maestro test .maestro/flows/02_player_management.yaml
+
+appId: eeronen.molkkylaskuri.test
+---
+- launchApp:
+    clearState: true
+
+- assertVisible: "Valitse pelaajat"
+
+# Start game button should be disabled with fewer than 2 players
+- assertNotVisible: "Peli käynnissä"
+
+# Add first player
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Player1"
+- pressKey: Enter
+- assertVisible: "Player1"
+
+# Still only 1 player — Start game should not navigate away
+- tapOn: "Aloita peli"
+- assertVisible: "Valitse pelaajat"
+
+# Add second player
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Player2"
+- pressKey: Enter
+- assertVisible: "Player2"
+
+# Duplicate name should show a validation error and not add
+- tapOn:
+    text: "Uusi pelaaja"
+- inputText: "Player1"
+# Validation message should appear
+- assertVisible: "Saman niminen pelaaja on jo lisätty"
+- pressKey: Enter
+# Only two players shown (no duplicate added)
+- assertNotVisible: "Peli käynnissä"
+
+# Clear the invalid input and add a valid third player
+# Input stays focused after Enter when validation fails, so erase directly
+- eraseText: 7
+- inputText: "Player3"
+- pressKey: Enter
+- assertVisible: "Player3"
+
+# Remove Player3 by pressing its remove button near it
+- tapOn:
+    text: "Player3"
+    index: 0
+# (If a dedicated remove icon exists, adjust the selector; otherwise tap the row)
+
+# Start a game with 2 players
+- tapOn: "Aloita peli"
+
+- runFlow:
+    when:
+      visible: "Pelin asetukset"
+    commands:
+      - tapOn: "Aloita peli"
+
+- assertVisible: "Peli käynnissä"

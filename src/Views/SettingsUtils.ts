@@ -1,8 +1,9 @@
-import AsyncStorage from "@react-native-async-storage/async-storage";
+import {SQLiteStorage} from "expo-sqlite/kv-store";
 import React from "react";
 import {Appearance} from "react-native";
 
 const SETTINGS_KEY = "settings";
+const storage = new SQLiteStorage("settings.db");
 
 class Settings {
     private settings = {
@@ -71,17 +72,21 @@ class Settings {
 
     private async initializeSettings() {
         const settings = JSON.parse(
-            (await AsyncStorage.getItem(SETTINGS_KEY)) || "{}",
+            (await storage.getItemAsync(SETTINGS_KEY)) || "{}",
         );
         Object.assign(this.settings, settings);
-        this.onSettingsChanged();
+        this.notifyListeners();
     }
 
-    private async onSettingsChanged() {
+    private notifyListeners() {
         for (const listener of this.changeListeners) {
             listener();
         }
-        await AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify(this.settings));
+    }
+
+    private async onSettingsChanged() {
+        this.notifyListeners();
+        await storage.setItemAsync(SETTINGS_KEY, JSON.stringify(this.settings));
     }
 }
 

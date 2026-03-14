@@ -27,7 +27,9 @@ export const StartMessageView: React.FC<{}> = () => {
                 <GameSettings />
             </View>
             <View style={styles.buttons}>
-                <Button onPress={goBack}>{getString("back")}</Button>
+                <Button onPress={goBack} testID="startMessage:back">
+                    {getString("back")}
+                </Button>
                 <Button onPress={startGame}>{getString("startGame")}</Button>
             </View>
         </View>

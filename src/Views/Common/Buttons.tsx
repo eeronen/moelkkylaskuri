@@ -6,7 +6,8 @@ export const Button: React.FC<{
     children: string;
     onPress: () => void;
     disabled?: boolean;
-}> = ({children, onPress, disabled}) => {
+    testID?: string;
+}> = ({children, onPress, disabled, testID}) => {
     const styles = useStyles();
     const containerStyle = StyleSheet.flatten([
         styles.container,
@@ -16,7 +17,7 @@ export const Button: React.FC<{
     const textStyle = [styles.text, disabled ? styles.disabledText : {}];
 
     return (
-        <Pressable style={containerStyle} onPress={onPress}>
+        <Pressable style={containerStyle} onPress={onPress} testID={testID}>
             <Text style={textStyle}>{children}</Text>
         </Pressable>
     );

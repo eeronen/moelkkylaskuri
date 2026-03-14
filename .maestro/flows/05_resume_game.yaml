@@ -1,0 +1,79 @@
+# Flow: Resume ongoing game
+#
+# Verifies that when the app is closed mid-game and reopened, it detects
+# the unfinished game and offers to continue it with the correct scores.
+#
+# Run with: maestro test .maestro/flows/05_resume_game.yaml
+
+appId: eeronen.molkkylaskuri.test
+---
+- launchApp:
+      clearState: true
+
+- assertVisible: "Valitse pelaajat"
+
+# Add two players
+- tapOn:
+      text: "Uusi pelaaja"
+- inputText: "Alice"
+- pressKey: Enter
+
+- tapOn:
+      text: "Uusi pelaaja"
+- inputText: "Bob"
+- pressKey: Enter
+
+# Start the game through the start message screen
+- tapOn: "Aloita peli"
+- assertVisible: "Pelin asetukset"
+- tapOn: "Aloita peli"
+- assertVisible: "Peli käynnissä"
+
+# Throw some scores so we have state worth resuming:
+# Alice: 7, Bob: 5, Alice: 3  →  Alice: 10, Bob: 5, Bob's turn next
+- tapOn:
+      id: "score-button-7" # Alice → 7
+- assertVisible:
+      id: "scoreboard:Alice:score"
+      text: "7"
+
+- tapOn:
+      id: "score-button-5" # Bob → 5
+- assertVisible:
+      id: "scoreboard:Bob:score"
+      text: "5"
+
+- tapOn:
+      id: "score-button-3" # Alice → 10
+- assertVisible:
+      id: "scoreboard:Alice:score"
+      text: "10"
+
+# Close the app WITHOUT ending the game
+- stopApp
+
+# Reopen the app — the unfinished game should be detected
+- launchApp
+
+- assertVisible: "Valitse pelaajat"
+
+# The resume prompt should appear automatically
+- assertVisible: "Haluatko jatkaa kesken jäänyttä peliä?"
+
+# Continue the game
+- tapOn: "Jatka peliä"
+
+# We should be back in the play view with the scores restored
+- assertVisible: "Peli käynnissä"
+- assertVisible:
+      id: "scoreboard:Alice:score"
+      text: "10"
+- assertVisible:
+      id: "scoreboard:Bob:score"
+      text: "5"
+
+# Finish the game and verify results are reachable
+- tapOn: "Lopeta peli"
+- assertVisible: "Lopputulokset"
+- assertVisible: "Alice"
+- assertVisible: "Bob"

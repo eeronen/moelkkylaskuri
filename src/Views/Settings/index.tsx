@@ -19,6 +19,13 @@ export const SettingsView: React.FC<{}> = () => {
     } = useSettings();
     const styles = useStyles();
 
+    console.log("Rendering SettingsView with settings:", {
+        dropFromThreeMisses,
+        colorTheme,
+        useLargerFontSize,
+        showStartGameMessage,
+    });
+
     const toggleDropFromThreeMisses = React.useCallback(() => {
         settingsUtils.dropFromThreeMisses = !dropFromThreeMisses;
     }, [dropFromThreeMisses]);
@@ -43,7 +50,13 @@ export const SettingsView: React.FC<{}> = () => {
         <View>
             <Header
                 title={getString("settings")}
-                buttons={[{text: getString("back"), onPress: goBack}]}
+                buttons={[
+                    {
+                        text: getString("back"),
+                        onPress: goBack,
+                        testID: "settings:back",
+                    },
+                ]}
             />
             <View style={styles.body}>
                 <LanguageSelector />
@@ -66,6 +79,7 @@ export const SettingsView: React.FC<{}> = () => {
                     name={getString("showStartGameMessage")}
                     onToggle={toggleShowStartGameMessage}
                     value={showStartGameMessage}
+                    testID="settings:toggle:showStartGameMessage"
                 />
             </View>
         </View>

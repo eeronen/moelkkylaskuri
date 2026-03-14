@@ -1,0 +1,84 @@
+# Flow: Settings persistence
+#
+# Verifies that settings are saved to SQLite and survive an app restart.
+# Uses showStartGameMessage as the test target because its effect is clearly
+# visible: when OFF, starting a game goes directly to the play view.
+#
+# Run with: maestro test .maestro/flows/04_settings.yaml
+
+appId: eeronen.molkkylaskuri.test
+---
+- launchApp:
+      clearState: true
+
+- assertVisible: "Valitse pelaajat"
+
+# --- Phase 1: toggle setting off and verify the effect immediately ---
+
+- tapOn: "Asetukset"
+- assertVisible: "Asetukset"
+- tapOn:
+      id: "settings:toggle:showStartGameMessage"
+- tapOn:
+      id: "settings:back"
+- assertVisible: "Valitse pelaajat"
+
+# Add two players
+- tapOn:
+      text: "Uusi pelaaja"
+- inputText: "Alice"
+- pressKey: Enter
+- tapOn:
+      text: "Uusi pelaaja"
+- inputText: "Bob"
+- pressKey: Enter
+
+# Start game — should skip the start message and go directly to play view
+- tapOn: "Aloita peli"
+- assertVisible: "Peli käynnissä"
+- assertNotVisible: "Pelin asetukset"
+
+# End game and return to player selection
+- tapOn: "Lopeta peli"
+- assertVisible: "Lopputulokset"
+- tapOn: "Lopeta peli"
+- assertVisible: "Valitse pelaajat"
+
+# --- Phase 2: verify the setting survives an app restart ---
+
+- stopApp
+- launchApp
+
+- assertVisible: "Valitse pelaajat"
+
+# After restart Alice and Bob are in the other-players list (not yet playing);
+# tap them to move them to the playing state
+- tapOn:
+      id: "other:Alice:setPlaying"
+- tapOn:
+      id: "other:Bob:setPlaying"
+
+# Start game — setting should still be off, so no start message
+- tapOn: "Aloita peli"
+- assertVisible: "Peli käynnissä"
+- assertNotVisible: "Pelin asetukset"
+
+- tapOn: "Lopeta peli"
+- assertVisible: "Lopputulokset"
+- tapOn: "Lopeta peli"
+- assertVisible: "Valitse pelaajat"
+
+# --- Phase 3: restore the setting and verify it takes effect ---
+
+- tapOn: "Asetukset"
+- tapOn:
+      id: "settings:toggle:showStartGameMessage"
+- tapOn:
+      id: "settings:back"
+
+# Start game — start message should reappear
+- tapOn: "Aloita peli"
+- assertVisible: "Pelin asetukset"
+- tapOn:
+      id: "startMessage:back"
+- assertVisible: "Valitse pelaajat"
